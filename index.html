@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مداد الوقف - النسخة النهائية</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Amiri:wght@400;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+--em:#0D2818;--g1:#1A6B3A;--g2:#2E8B57;--g3:rgba(26,107,58,0.12);--g4:rgba(26,107,58,0.06);
+--gold:#B8973A;--goldV:#D4AF37;--gold2:rgba(184,151,58,0.15);
+--bg:#F4F7F4;--bg2:#EBF2EC;--card:#FFFFFF;
+--txt:#0F1F14;--txt2:#2D4A35;--txt3:#5A7A62;--txt4:rgba(15,31,20,0.35);
+--r:16px;--rs:12px;
+}
+body,html{font-family:'Tajawal',sans-serif;background:#f0f0f0;direction:rtl;}
+.shell{display:flex;justify-content:center;align-items:flex-start;min-height:100vh;padding:2rem 1rem 3rem;background:#f0f0f0;}
+.device{width:320px;background:#0D2818;border-radius:44px;padding:8px;box-shadow:0 20px 54px rgba(0,0,0,0.28);}
+.inner{border-radius:38px;overflow:hidden;background:var(--bg);min-height:693px;display:flex;flex-direction:column;position:relative;}
+.sbar{padding:13px 22px 5px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;}
+.sbar.dk{background:var(--em);}
+.sbar.lt{background:var(--card);}
+.screen{flex:1;display:none;flex-direction:column;overflow:hidden;animation:sIn .2s ease;}
+.screen.on{display:flex;}
+@keyframes sIn{from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:translateY(0);}}
+.phdr{background:var(--card);padding:10px 16px;display:flex;align-items:center;gap:8px;flex-shrink:0;border-bottom:1px solid rgba(26,107,58,0.08);}
+.bk{width:32px;height:32px;border-radius:50%;background:var(--g3);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;border:none;}
+.ptit{font-size:16px;font-weight:800;color:var(--txt);flex:1;}
+.psub{font-size:10px;color:var(--txt3);}
+.body{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px;}
+.body::-webkit-scrollbar{width:0;}
+.bnav{background:var(--card);border-top:1px solid rgba(26,107,58,0.08);padding:7px 0 5px;display:flex;justify-content:space-around;flex-shrink:0;box-shadow:0 -2px 10px rgba(26,107,58,0.07);}
+.ni{display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:3px 6px;border-radius:9px;transition:all .15s;}
+.ni:hover{background:var(--g4);}
+.ni-ico{width:22px;height:22px;border-radius:7px;display:flex;align-items:center;justify-content:center;}
+.ni-lbl{font-size:7.5px;color:var(--txt3);}
+.ni.on .ni-lbl{color:var(--g1);font-weight:700;}
+.ni.on .ni-ico{background:var(--g3);}
+.ni-dot{width:4px;height:4px;border-radius:50%;background:var(--g1);}
+.card{background:var(--card);border:1px solid rgba(26,107,58,0.1);border-radius:var(--r);padding:14px 15px;box-shadow:0 2px 10px rgba(26,107,58,0.07);}
+.csm{background:var(--card);border:1px solid rgba(26,107,58,0.08);border-radius:var(--rs);padding:10px 12px;box-shadow:0 1px 5px rgba(26,107,58,0.06);}
+.sc{background:var(--card);border-radius:var(--rs);padding:9px 10px;text-align:center;box-shadow:0 2px 7px rgba(26,107,58,0.07);}
+.tag{font-size:9px;font-weight:700;padding:3px 9px;border-radius:20px;}
+.tg{background:rgba(26,107,58,0.1);color:#0A4A22;}
+.tgo{background:rgba(184,151,58,0.15);color:#7A5810;}
+.tb{background:rgba(55,138,221,0.1);color:#0C447C;}
+.tr{background:rgba(220,80,80,0.1);color:#7A1F1F;}
+.tp{background:rgba(123,92,229,0.1);color:#5C3DB7;}
+.btn{color:#fff;border-radius:50px;padding:11px 18px;font-size:13px;font-weight:800;border:none;cursor:pointer;width:100%;font-family:inherit;transition:all .15s;}
+.btn-g{background:linear-gradient(135deg,#1A6B3A,#2E8B57);box-shadow:0 4px 14px rgba(26,107,58,0.32);}
+.btn-go{background:linear-gradient(135deg,#B8973A,#D4AF37);color:#0D2818;box-shadow:0 4px 14px rgba(184,151,58,0.32);}
+.btn-sm{background:var(--g1);color:#fff;border-radius:50px;padding:6px 13px;font-size:11px;font-weight:700;border:none;cursor:pointer;font-family:inherit;box-shadow:0 2px 7px rgba(26,107,58,0.22);}
+.pill{font-size:10px;padding:5px 12px;border-radius:20px;font-weight:700;cursor:pointer;border:1px solid transparent;transition:all .15s;font-family:inherit;white-space:nowrap;}
+.pill.a{background:var(--g1);color:#fff;}
+.pill.i{background:var(--card);color:var(--txt3);border-color:rgba(26,107,58,0.18);}
+.inp{background:var(--bg2);border:1.5px solid rgba(26,107,58,0.15);border-radius:var(--rs);padding:10px 13px;font-size:12px;color:var(--txt);font-family:inherit;width:100%;outline:none;transition:border-color .2s;}
+.inp:focus{border-color:var(--g1);}
+.inp::placeholder{color:var(--txt4);}
+select.inp{cursor:pointer;}
+textarea.inp{resize:none;height:66px;line-height:1.6;}
+.pb{height:5px;background:rgba(26,107,58,0.1);border-radius:5px;overflow:hidden;}
+.pf{height:5px;border-radius:5px;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
+.g4g{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;}
+.ico{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;}
+.ico::after{content:'';position:absolute;inset:0;border-radius:11px;background:linear-gradient(135deg,rgba(255,255,255,0.32),transparent 55%);pointer-events:none;}
+.ig{background:linear-gradient(135deg,#2E8B57,#1A6B3A);box-shadow:0 3px 10px rgba(26,107,58,0.35),inset 0 1px 0 rgba(255,255,255,0.25);}
+.igo{background:linear-gradient(135deg,#D4AF37,#B8973A);box-shadow:0 3px 10px rgba(184,151,58,0.38),inset 0 1px 0 rgba(255,255,255,0.25);}
+.ibl{background:linear-gradient(135deg,#5DA5E8,#378ADD);box-shadow:0 3px 10px rgba(55,138,221,0.35),inset 0 1px 0 rgba(255,255,255,0.25);}
+.ird{background:linear-gradient(135deg,#F07070,#E24B4A);box-shadow:0 3px 10px rgba(220,80,80,0.35),inset 0 1px 0 rgba(255,255,255,0.25);}
+.ipu{background:linear-gradient(135deg,#9B7FE8,#7B5CE5);box-shadow:0 3px 10px rgba(123,92,229,0.35),inset 0 1px 0 rgba(255,255,255,0.25);}
+.ite{background:linear-gradient(135deg,#3DC9B0,#1DA896);box-shadow:0 3px 10px rgba(29,168,150,0.35),inset 0 1px 0 rgba(255,255,255,0.25);}
+.dov{display:none;position:absolute;inset:0;background:rgba(0,0,0,0.48);z-index:40;border-radius:42px;}
+.drw{position:absolute;top:0;right:-100%;width:80%;height:100%;background:var(--card);z-index:41;transition:right .25s ease;display:flex;flex-direction:column;overflow:hidden;box-shadow:-6px 0 22px rgba(0,0,0,0.16);}
+.drw.open{right:0;}
+.mw{display:none;position:absolute;inset:0;background:rgba(0,0,0,0.52);z-index:50;align-items:flex-end;border-radius:42px;overflow:hidden;}
+.mb{background:var(--card);border-radius:24px 24px 0 0;padding:20px;width:100%;border-top:3px solid var(--g1);max-height:82%;overflow-y:auto;}
+.mb::-webkit-scrollbar{width:0;}
+.mbtn{display:flex;flex-direction:column;gap:4px;cursor:pointer;padding:4px;}
+.mbar{height:2px;background:rgba(255,255,255,0.88);border-radius:1px;}
+.ibanner{height:84px;background:linear-gradient(135deg,#0D2818 0%,#1A6B3A 60%,#2E8B57 100%);border-radius:14px;display:flex;align-items:center;padding:0 15px;gap:11px;position:relative;overflow:hidden;box-shadow:0 4px 14px rgba(13,40,24,0.28);}
+.amt-btn{background:var(--card);border:1.5px solid rgba(26,107,58,0.15);border-radius:10px;padding:10px 6px;text-align:center;cursor:pointer;transition:all .15s;font-family:inherit;}
+.amt-btn.sel{background:var(--g3);border-color:var(--g1);}
+.amt-btn:hover{background:var(--g4);}
+.ibl{background:linear-gradient(135deg,#5DA5E8,#378ADD);box-shadow:0 3px 10px rgba(55,138,221,0.35),inset 0 1px 0 rgba(255,255,255,0.25);}
+.ipu{background:linear-gradient(135deg,#9B7FE8,#7B5CE5);box-shadow:0 3px 10px rgba(123,92,229,0.35),inset 0 1px 0 rgba(255,255,255,0.25);}
+.ai-bubble-in{background:var(--card);border:1px solid rgba(26,107,58,0.12);border-radius:16px 16px 16px 3px;padding:10px 13px;max-width:82%;font-size:12px;color:var(--txt);line-height:1.6;box-shadow:0 1px 5px rgba(26,107,58,0.08);}
+.ai-bubble-out{background:linear-gradient(135deg,#1A6B3A,#2E8B57);border-radius:16px 16px 3px 16px;padding:10px 13px;max-width:82%;font-size:12px;color:#fff;line-height:1.6;}
+.tdot{width:7px;height:7px;border-radius:50%;background:var(--g1);animation:td .9s ease-in-out infinite;}
+.tdot:nth-child(2){animation-delay:.2s;}
+.tdot:nth-child(3){animation-delay:.4s;}
+@keyframes td{0%,60%,100%{transform:translateY(0);opacity:.4;}30%{transform:translateY(-5px);opacity:1;}}
+</style>
+</head>
+<body>
+<div class="shell">
+<div class="device">
+<div class="inner" id="app">
+
+<div class="sbar dk" id="sb">
+  <span style="font-size:12px;font-weight:700;color:#fff;" id="clk">9:41</span>
+  <div style="display:flex;align-items:center;gap:4px;">
+    <div style="display:flex;gap:2px;align-items:flex-end;"><div style="width:3px;height:4px;background:#fff;border-radius:1px;"></div><div style="width:3px;height:7px;background:#fff;border-radius:1px;"></div><div style="width:3px;height:10px;background:#fff;border-radius:1px;"></div></div>
+    <div style="width:19px;height:9px;border:1.5px solid rgba(255,255,255,0.5);border-radius:3px;position:relative;"><div style="position:absolute;inset:1.5px 2px 1.5px auto;width:55%;background:#4CAF50;border-radius:1px;"></div></div>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div class="screen on" id="sc-login" style="background:linear-gradient(160deg,#0D2818 0%,#0F3520 45%,#1A6B3A 100%);">
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:28px 28px 20px;overflow-y:auto;">
+    <div style="text-align:center;margin-bottom:26px;">
+      <div style="width:86px;height:86px;border-radius:26px;background:rgba(255,255,255,0.08);border:2px solid rgba(212,175,55,0.38);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;box-shadow:0 8px 28px rgba(0,0,0,0.28);">
+        <svg width="42" height="42" viewBox="0 0 44 44" fill="none"><path d="M22 5C14 5 8 11 8 19c0 6 3.5 11 9 13.5v4.5h10v-4.5c5.5-2.5 9-7.5 9-13.5 0-8-6-14-14-14z" fill="rgba(212,175,55,0.88)"/><path d="M16 19c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none"/><circle cx="22" cy="19" r="3.2" fill="#0D2818"/></svg>
+      </div>
+      <div style="font-family:'Amiri',serif;font-size:32px;font-weight:700;color:#D4AF37;letter-spacing:2px;text-shadow:0 2px 12px rgba(0,0,0,0.4);">مِداد الوقف</div>
+      <div style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:5px;line-height:1.7;">المنصة الرقمية لأوقاف محافظة الداخلية<br><span style="color:rgba(212,175,55,0.45);font-size:10px;">The Digital Waqf Platform</span></div>
+      <div style="display:flex;align-items:center;gap:8px;margin:12px auto;max-width:140px;"><div style="flex:1;height:1px;background:rgba(212,175,55,0.2);"></div><div style="width:5px;height:5px;background:#D4AF37;transform:rotate(45deg);"></div><div style="flex:1;height:1px;background:rgba(212,175,55,0.2);"></div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div><div style="font-size:11px;color:rgba(255,255,255,0.55);margin-bottom:5px;">رقم الهوية / البريد</div><input style="background:rgba(255,255,255,0.09);border:1.5px solid rgba(212,175,55,0.22);border-radius:12px;padding:11px 13px;font-size:12px;color:#fff;width:100%;outline:none;font-family:inherit;" placeholder="أدخل بياناتك..."></div>
+      <div><div style="font-size:11px;color:rgba(255,255,255,0.55);margin-bottom:5px;">كلمة المرور</div><input type="password" style="background:rgba(255,255,255,0.09);border:1.5px solid rgba(212,175,55,0.22);border-radius:12px;padding:11px 13px;font-size:12px;color:#fff;width:100%;outline:none;font-family:inherit;" placeholder="••••••••"></div>
+      <button onclick="goTo('home')" style="background:linear-gradient(135deg,#B8973A,#D4AF37);color:#0D2818;border-radius:50px;padding:13px;font-size:14px;font-weight:800;border:none;cursor:pointer;width:100%;box-shadow:0 4px 16px rgba(184,151,58,0.42);font-family:inherit;margin-top:4px;">تسجيل الدخول · Login</button>
+      <div style="display:flex;justify-content:center;gap:8px;margin-top:4px;">
+        <button onclick="setLang('ar')" style="font-size:10px;padding:5px 13px;border-radius:20px;background:rgba(212,175,55,0.15);color:#D4AF37;border:1px solid rgba(212,175,55,0.3);cursor:pointer;font-family:inherit;font-weight:700;">العربية</button>
+        <button onclick="setLang('en')" style="font-size:10px;padding:5px 13px;border-radius:20px;background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.45);border:1px solid rgba(255,255,255,0.12);cursor:pointer;font-family:Inter,sans-serif;font-weight:600;">English</button>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:20px;font-size:9px;color:rgba(255,255,255,0.18);">وزارة الأوقاف والشؤون الدينية · سلطنة عُمان</div>
+  </div>
+</div>
+
+<!-- HOME -->
+<div class="screen" id="sc-home">
+  <div style="background:linear-gradient(135deg,#0D2818,#1A6B3A);padding:13px 16px 15px;flex-shrink:0;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:11px;">
+      <button onclick="openDrawer()" style="background:transparent;border:none;cursor:pointer;display:flex;flex-direction:column;gap:4px;padding:2px;"><div style="width:18px;height:2px;background:#fff;border-radius:1px;"></div><div style="width:13px;height:2px;background:#fff;border-radius:1px;"></div><div style="width:9px;height:2px;background:#fff;border-radius:1px;"></div></button>
+      <div><div style="font-size:10px;color:rgba(255,255,255,0.6);">مرحباً،</div><div style="font-size:15px;font-weight:800;color:#fff;">عبدالله الهنائي</div></div>
+      <button onclick="goTo('ai')" style="background:rgba(212,175,55,0.18);border:1px solid rgba(212,175,55,0.35);border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;" title="المساعد الذكي"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="6" r="3.5" stroke="#D4AF37" stroke-width="1.3"/><path d="M3 14c0-2.8 2.2-5 5-5s5 2.2 5 5" stroke="#D4AF37" stroke-width="1.3" stroke-linecap="round"/><circle cx="8" cy="6" r="1.2" fill="#D4AF37"/></svg></button>
+    </div>
+    <div style="background:rgba(255,255,255,0.11);border-radius:10px;padding:8px 12px;font-size:11px;color:rgba(255,255,255,0.5);">ابحث عن أصل وقفي أو فرصة...</div>
+  </div>
+  <div class="body">
+    <div style="background:linear-gradient(135deg,#0D2818,#1A6B3A);border-radius:var(--r);padding:14px 16px;box-shadow:0 5px 18px rgba(13,40,24,0.3);">
+      <div style="font-size:10px;color:rgba(255,255,255,0.65);margin-bottom:3px;">إجمالي العوائد الوقفية</div>
+      <div style="font-size:24px;font-weight:900;color:#D4AF37;">٣٢٠,٠٠٠ ر.ع</div>
+      <div style="font-size:11px;color:rgba(255,255,255,0.7);margin-top:2px;">↑ ١٢٪ عن الربع السابق</div>
+    </div>
+    <div class="g2">
+      <div class="sc"><div class="tag tgo" style="margin-bottom:4px;">الأصول</div><div style="font-size:20px;font-weight:900;color:var(--txt);">١٤٧</div><div style="font-size:9px;color:var(--txt3);">أصل وقفي</div></div>
+      <div class="sc"><div class="tag tg" style="margin-bottom:4px;">فرص</div><div style="font-size:20px;font-weight:900;color:var(--txt);">٣٢</div><div style="font-size:9px;color:var(--txt3);">فرصة استثمارية</div></div>
+    </div>
+    <div style="font-size:11px;font-weight:700;color:var(--txt);">الوصول السريع</div>
+    <div class="g2">
+      <div class="csm" style="cursor:pointer;display:flex;align-items:center;gap:8px;" onclick="goTo('invest')"><div class="ico ig"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1.5l1.8 3.5H13L10 7.5l1.3 4L7 9.3 3.7 11.5 5 7.5 2 5h4.2z" stroke="#fff" stroke-width="1.2"/></svg></div><div style="font-size:11px;font-weight:700;color:var(--txt);">فرص الاستثمار</div></div>
+      <div class="csm" style="cursor:pointer;display:flex;align-items:center;gap:8px;" onclick="goTo('projects')"><div class="ico igo"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="2" y="2" width="10" height="10" rx="2" stroke="#fff" stroke-width="1.2"/><path d="M4.5 7l2.5 2.5 4-4" stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div style="font-size:11px;font-weight:700;color:var(--txt);">المشاريع</div></div>
+      <div class="csm" style="cursor:pointer;display:flex;align-items:center;gap:8px;" onclick="goTo('mosque')"><div class="ico ird"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1L9 3.5h4v.5L7 6.5 1 5V4h3z" stroke="#fff" stroke-width="1.1" stroke-linejoin="round"/><path d="M2.5 5v7M11.5 5v7M1 12h12" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/></svg></div><div style="font-size:11px;font-weight:700;color:var(--txt);">صيانة المساجد</div></div>
+      <div class="csm" style="cursor:pointer;display:flex;align-items:center;gap:8px;" onclick="goTo('ai')"><div class="ico igo" style="background:linear-gradient(135deg,#D4AF37,#B8973A);"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="5.5" r="3" stroke="#fff" stroke-width="1.2"/><path d="M2.5 12.5c0-2.5 2-4.5 4.5-4.5s4.5 2 4.5 4.5" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/><circle cx="7" cy="5.5" r="1" fill="#fff"/></svg></div><div style="font-size:11px;font-weight:700;color:var(--txt);">المساعد الذكي</div></div>
+    </div>
+    <div class="card" style="cursor:pointer;background:linear-gradient(135deg,rgba(212,175,55,0.06),rgba(26,107,58,0.04));border-color:rgba(212,175,55,0.2);" onclick="goTo('ai')">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#D4AF37,#B8973A);display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(184,151,58,0.35);flex-shrink:0;">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="7" r="4.5" stroke="#fff" stroke-width="1.5"/><path d="M3 16c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><circle cx="9" cy="7" r="1.5" fill="#fff"/></svg>
+        </div>
+        <div style="flex:1;">
+          <div style="font-size:13px;font-weight:800;color:var(--txt);">مساعد مداد الذكي ✨</div>
+          <div style="font-size:10px;color:var(--txt3);">اسألني عن الاستثمار والوقف والخدمات</div>
+        </div>
+        <div style="background:rgba(26,107,58,0.1);border-radius:20px;padding:4px 10px;font-size:9px;font-weight:700;color:var(--g1);">جديد</div>
+      </div>
+    </div>
+    <div class="card" style="cursor:pointer;border-color:rgba(224,112,32,0.22);" onclick="goTo('digital')"><div style="display:flex;align-items:center;gap:10px;"><div style="width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#FF9A4A,#E07020);display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(224,112,32,0.32);flex-shrink:0;"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 2h4v4H2zM8 2h4v4H8zM2 8h4v4H2zM8 8h4v4H8z" stroke="#fff" stroke-width="1.1" stroke-linejoin="round"/></svg></div><div style="flex:1;"><div style="font-size:12px;font-weight:800;color:var(--txt);">الاستثمارات الرقمية <span style="font-size:10px;background:rgba(224,112,32,0.12);color:#E07020;border-radius:20px;padding:2px 7px;font-weight:700;">جديد</span></div><div style="font-size:10px;color:var(--txt3);">ترياق · التعليم · السياحة</div></div><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4.5 9L7.5 6 4.5 3" stroke="rgba(224,112,32,0.6)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+    <div class="card" style="cursor:pointer;" onclick="goTo('donate')"><div style="display:flex;align-items:center;gap:10px;"><div class="ico ird"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 12C4.5 10 2 8 2 5.5a3 3 0 015-2.2A3 3 0 0112 5.5C12 8 9.5 10 7 12z" stroke="#fff" stroke-width="1.2"/></svg></div><div style="flex:1;"><div style="font-size:12px;font-weight:700;color:var(--txt);">صناديق التبرعات</div><div style="font-size:10px;color:var(--txt3);">٨ صناديق نشطة</div></div><span class="tag tg">نشط</span></div></div>
+  </div>
+  <div class="bnav">
+    <div class="ni on" onclick="goTo('home')"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M1 6L6.5 1l5.5 5V12H8.5V8.5H4.5V12H1z" stroke="#1A6B3A" stroke-width="1.2"/></svg></div><div class="ni-lbl">الرئيسية</div><div class="ni-dot"></div></div>
+    <div class="ni" onclick="goTo('invest')"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 1l1.8 3.5H12L9 7.5l1.3 4L6.5 9.3 3.2 11.5 4.5 7.5 1.5 5h3.7z" stroke="rgba(27,46,34,0.4)" stroke-width="1.1"/></svg></div><div class="ni-lbl">استثمر</div></div>
+    <div class="ni" onclick="goTo('map')"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="5.5" r="3.5" stroke="rgba(27,46,34,0.4)" stroke-width="1.2"/><circle cx="6.5" cy="5.5" r="1.3" fill="rgba(27,46,34,0.4)"/></svg></div><div class="ni-lbl">الخريطة</div></div>
+    <div class="ni" onclick="goTo('ai')"><div class="ni-ico" style="background:rgba(184,151,58,0.1);"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="5" r="3" stroke="#B8973A" stroke-width="1.2"/><path d="M2 12c0-2.5 2-4.5 4.5-4.5S11 9.5 11 12" stroke="#B8973A" stroke-width="1.2" stroke-linecap="round"/><circle cx="6.5" cy="5" r="1" fill="#B8973A"/></svg></div><div class="ni-lbl" style="color:#B8973A;font-weight:700;">AI</div></div>
+    <div class="ni" onclick="goTo('connect')"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M11 8.8c0 .3-.3.5-.5.5H3.5L2 11.5V3.7c0-.3.2-.5.5-.5h8c.3 0 .5.2.5.5V8.8z" stroke="rgba(27,46,34,0.4)" stroke-width="1.2"/></svg></div><div class="ni-lbl">تواصل</div></div>
+    <div class="ni" onclick="openDrawer()"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 4h9M2 6.5h9M2 9h9" stroke="rgba(27,46,34,0.4)" stroke-width="1.2" stroke-linecap="round"/></svg></div><div class="ni-lbl">المزيد</div></div>
+  </div>
+</div>
+
+<!-- AI ASSISTANT -->
+<div class="screen" id="sc-ai">
+  <div style="background:linear-gradient(135deg,#0D2818,#1A6B3A);padding:12px 16px 14px;flex-shrink:0;">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <button class="bk" onclick="goBack()" style="background:rgba(255,255,255,0.15);border:none;"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M8.5 2L4 6.5l4.5 4.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div style="width:38px;height:38px;border-radius:50%;background:rgba(212,175,55,0.2);border:2px solid rgba(212,175,55,0.4);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="7" r="4" stroke="#D4AF37" stroke-width="1.4"/><path d="M3.5 16c0-3 2.5-5.5 5.5-5.5S14.5 13 14.5 16" stroke="#D4AF37" stroke-width="1.4" stroke-linecap="round"/><circle cx="9" cy="7" r="1.4" fill="#D4AF37"/></svg>
+      </div>
+      <div style="flex:1;">
+        <div style="font-size:14px;font-weight:800;color:#fff;">مساعد مداد الذكي</div>
+        <div style="display:flex;align-items:center;gap:5px;margin-top:1px;"><div style="width:6px;height:6px;border-radius:50%;background:#4CAF50;"></div><div style="font-size:10px;color:rgba(255,255,255,0.6);">متصل · AI Powered</div></div>
+      </div>
+      <button onclick="openDrawer()" style="background:transparent;border:none;cursor:pointer;display:flex;flex-direction:column;gap:3px;padding:2px;"><div style="width:15px;height:2px;background:rgba(255,255,255,0.7);border-radius:1px;"></div><div style="width:11px;height:2px;background:rgba(255,255,255,0.7);border-radius:1px;"></div><div style="width:7px;height:2px;background:rgba(255,255,255,0.7);border-radius:1px;"></div></button>
+    </div>
+  </div>
+  <div style="flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px;" id="ai-msgs">
+    <div style="display:flex;gap:8px;align-items:flex-end;">
+      <div style="width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#D4AF37,#B8973A);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 7px rgba(184,151,58,0.4);"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1.5L7.5 5H12L9 7.5l1.5 4.5L6 9.5 3 12l1.5-4.5L1 5h4.5z" stroke="#fff" stroke-width="1.1"/></svg></div>
+      <div class="ai-bubble-in">السلام عليكم! أنا مساعد <strong style="color:var(--g1);">مداد الوقف</strong> الذكي 🌿<br><br>يمكنني مساعدتك في الاستثمار الوقفي، العوائد المالية، بلاغات الصيانة، التبرعات، ومحطات الشحن.<br><br>كيف يمكنني خدمتك اليوم؟</div>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px 14px;flex-shrink:0;" id="ai-quick">
+    <div onclick="aiQuick('ما أفضل فرصة استثمارية الآن؟')" style="background:var(--card);border:1px solid rgba(26,107,58,0.15);border-radius:var(--rs);padding:9px 11px;cursor:pointer;transition:background .15s;">
+      <div style="width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,#2E8B57,#1A6B3A);display:flex;align-items:center;justify-content:center;margin-bottom:5px;"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M5.5 1l1.5 3H11L8.5 6l1.2 3.5L5.5 7.5 2.8 9.5 4 6 1.5 4h3.2z" stroke="#fff" stroke-width="1"/></svg></div>
+      <div style="font-size:10px;font-weight:700;color:var(--txt);">فرص الاستثمار</div>
+      <div style="font-size:9px;color:var(--txt3);">اقتراحات ذكية</div>
+    </div>
+    <div onclick="aiQuick('كيف أحسب العائد من أرض وقفية؟')" style="background:var(--card);border:1px solid rgba(26,107,58,0.15);border-radius:var(--rs);padding:9px 11px;cursor:pointer;transition:background .15s;">
+      <div style="width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,#D4AF37,#B8973A);display:flex;align-items:center;justify-content:center;margin-bottom:5px;"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"><rect x="1" y="1" width="9" height="9" rx="1.5" stroke="#fff" stroke-width="1"/><path d="M3 5.5h5M3 3.5h3M3 7.5h4" stroke="#fff" stroke-width="1" stroke-linecap="round"/></svg></div>
+      <div style="font-size:10px;font-weight:700;color:var(--txt);">حساب العوائد</div>
+      <div style="font-size:9px;color:var(--txt3);">أداة تقييم</div>
+    </div>
+    <div onclick="aiQuick('ما الفرق بين الوقف الخيري والاستثماري؟')" style="background:var(--card);border:1px solid rgba(26,107,58,0.15);border-radius:var(--rs);padding:9px 11px;cursor:pointer;transition:background .15s;">
+      <div style="width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,#5DA5E8,#378ADD);display:flex;align-items:center;justify-content:center;margin-bottom:5px;"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"><circle cx="5.5" cy="5.5" r="4" stroke="#fff" stroke-width="1"/><path d="M5.5 3.5v2.5l1.5 1" stroke="#fff" stroke-width="1" stroke-linecap="round"/></svg></div>
+      <div style="font-size:10px;font-weight:700;color:var(--txt);">معلومات الوقف</div>
+      <div style="font-size:9px;color:var(--txt3);">أسئلة شائعة</div>
+    </div>
+    <div onclick="aiQuick('كيف أتبرع؟')" style="background:var(--card);border:1px solid rgba(26,107,58,0.15);border-radius:var(--rs);padding:9px 11px;cursor:pointer;transition:background .15s;">
+      <div style="width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,#F07070,#E24B4A);display:flex;align-items:center;justify-content:center;margin-bottom:5px;"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M5.5 10C3.5 8.5 2 7 2 5a2 2 0 013.5-1.4A2 2 0 019 5c0 2-1.5 3.5-3.5 5z" stroke="#fff" stroke-width="1.2"/></svg></div>
+      <div style="font-size:10px;font-weight:700;color:var(--txt);">التبرعات</div>
+      <div style="font-size:9px;color:var(--txt3);">صناديق خيرية</div>
+    </div>
+  </div>
+  <div style="padding:10px 14px;display:flex;gap:8px;align-items:center;background:var(--bg2);border-top:1px solid rgba(26,107,58,0.08);flex-shrink:0;">
+    <input style="background:var(--card);border:1.5px solid rgba(26,107,58,0.15);border-radius:50px;padding:10px 15px;font-size:12px;color:var(--txt);font-family:inherit;flex:1;outline:none;" id="ai-inp" placeholder="اسأل عن الوقف والاستثمار..." onkeydown="if(event.key==='Enter')aiSend()">
+    <button onclick="aiSend()" style="width:38px;height:38px;background:linear-gradient(135deg,#1A6B3A,#2E8B57);border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(26,107,58,0.3);flex-shrink:0;">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 8L3 3l2.5 5L3 13z" fill="#fff"/></svg>
+    </button>
+  </div>
+  <div class="bnav">
+    <div class="ni" onclick="goTo('home')"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M1 6L6.5 1l5.5 5V12H8.5V8.5H4.5V12H1z" stroke="rgba(27,46,34,0.4)" stroke-width="1.2"/></svg></div><div class="ni-lbl">الرئيسية</div></div>
+    <div class="ni" onclick="goTo('invest')"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 1l1.8 3.5H12L9 7.5l1.3 4L6.5 9.3 3.2 11.5 4.5 7.5 1.5 5h3.7z" stroke="rgba(27,46,34,0.4)" stroke-width="1.1"/></svg></div><div class="ni-lbl">استثمر</div></div>
+    <div class="ni" onclick="goTo('map')"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="5.5" r="3.5" stroke="rgba(27,46,34,0.4)" stroke-width="1.2"/></svg></div><div class="ni-lbl">الخريطة</div></div>
+    <div class="ni on" onclick="goTo('ai')"><div class="ni-ico" style="background:rgba(184,151,58,0.15);"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="5" r="3" stroke="#B8973A" stroke-width="1.2"/><path d="M2 12c0-2.5 2-4.5 4.5-4.5S11 9.5 11 12" stroke="#B8973A" stroke-width="1.2" stroke-linecap="round"/><circle cx="6.5" cy="5" r="1" fill="#B8973A"/></svg></div><div class="ni-lbl" style="color:#B8973A;font-weight:700;">AI</div><div class="ni-dot" style="background:#B8973A;"></div></div>
+    <div class="ni" onclick="goTo('connect')"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M11 8.8c0 .3-.3.5-.5.5H3.5L2 11.5V3.7c0-.3.2-.5.5-.5h8c.3 0 .5.2.5.5V8.8z" stroke="rgba(27,46,34,0.4)" stroke-width="1.2"/></svg></div><div class="ni-lbl">تواصل</div></div>
+    <div class="ni" onclick="openDrawer()"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 4h9M2 6.5h9M2 9h9" stroke="rgba(27,46,34,0.4)" stroke-width="1.2" stroke-linecap="round"/></svg></div><div class="ni-lbl">المزيد</div></div>
+  </div>
+</div>
+
+<!-- INVEST -->
+<div class="screen" id="sc-invest">
+  <div class="phdr"><button class="bk" onclick="goBack()"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M8.5 2L4 6.5l4.5 4.5" stroke="#1A6B3A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div><div class="ptit">فرص الاستثمار</div><div class="psub">٣٢ فرصة متاحة</div></div><div onclick="openDrawer()" style="margin-left:auto;display:flex;flex-direction:column;gap:3px;cursor:pointer;padding:3px;"><div style="width:14px;height:2px;background:var(--g1);border-radius:1px;"></div><div style="width:10px;height:2px;background:var(--g1);border-radius:1px;"></div><div style="width:7px;height:2px;background:var(--g1);border-radius:1px;"></div></div></div>
+  <div class="body">
+    <div class="ibanner"><div class="ico igo" style="width:40px;height:40px;border-radius:13px;flex-shrink:0;position:relative;z-index:1;"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2l2.2 4.5H16L12.5 9l1.7 5.5L9 11.5 4.8 14.5l1.7-5.5L3 6.5h4.8z" stroke="#fff" stroke-width="1.2"/></svg></div><div style="position:relative;z-index:1;"><div style="font-size:13px;font-weight:800;color:#fff;">استثمر في الأوقاف</div><div style="font-size:10px;color:rgba(255,255,255,0.62);">عوائد مضمونة ومستدامة</div></div></div>
+    <div class="g4g"><div class="sc"><div style="font-size:13px;font-weight:900;color:var(--g1);">٣٢</div><div style="font-size:8px;color:var(--txt3);">متاحة</div></div><div class="sc"><div style="font-size:13px;font-weight:900;color:var(--gold);">١٢</div><div style="font-size:8px;color:var(--txt3);">عائد مرتفع</div></div><div class="sc"><div style="font-size:13px;font-weight:900;color:#378ADD;">٨</div><div style="font-size:8px;color:var(--txt3);">قصيرة</div></div><div class="sc"><div style="font-size:13px;font-weight:900;color:#7B5CE5;">١٤</div><div style="font-size:8px;color:var(--txt3);">متوسطة</div></div></div>
+    <div style="display:flex;gap:5px;" id="ipills"><span class="pill a" onclick="fp(this,'all')">الكل</span><span class="pill i" onclick="fp(this,'land')">أراضي</span><span class="pill i" onclick="fp(this,'build')">مباني</span><span class="pill i" onclick="fp(this,'farm')">زراعي</span></div>
+    <div class="card ii" data-c="land"><div style="display:flex;gap:8px;align-items:center;margin-bottom:9px;"><div class="ico ig"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 11L4.5 6.5l3.5 3.5 2.5-4 2 5" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg></div><div style="flex:1;"><div style="font-size:12px;font-weight:700;color:var(--txt);">أرض المجمع التجاري</div><div style="font-size:10px;color:var(--txt3);">نزوى · الداخلية</div></div><span class="tag tg">متاحة</span></div><div class="g3" style="margin-bottom:9px;"><div style="text-align:center;background:var(--g4);border-radius:8px;padding:7px;"><div style="font-size:14px;font-weight:900;color:var(--g1);">٨٪</div><div style="font-size:8px;color:var(--txt3);">العائد</div></div><div style="text-align:center;background:var(--g4);border-radius:8px;padding:7px;"><div style="font-size:13px;font-weight:800;color:var(--g1);">١٥ سنة</div><div style="font-size:8px;color:var(--txt3);">المدة</div></div><div style="text-align:center;background:var(--g4);border-radius:8px;padding:7px;"><div style="font-size:12px;font-weight:800;color:var(--g1);">نزوى</div><div style="font-size:8px;color:var(--txt3);">الموقع</div></div></div><button class="btn-sm" onclick="showSuc('سيتواصل معك الفريق قريباً')">عرض التفاصيل</button></div>
+    <div class="card ii" data-c="build"><div style="display:flex;gap:8px;align-items:center;margin-bottom:9px;"><div class="ico ibl"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="2.5" y="2" width="9" height="10.5" rx="1.5" stroke="#fff" stroke-width="1.2"/><path d="M5 6.5h4M5 9h4" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/></svg></div><div style="flex:1;"><div style="font-size:12px;font-weight:700;color:var(--txt);">مبنى تجاري - سمائل</div><div style="font-size:10px;color:var(--txt3);">سمائل · الداخلية</div></div><span class="tag tgo">استثمار</span></div><div class="g3" style="margin-bottom:9px;"><div style="text-align:center;background:rgba(55,138,221,0.07);border-radius:8px;padding:7px;"><div style="font-size:14px;font-weight:900;color:#185FA5;">٧٪</div><div style="font-size:8px;color:var(--txt3);">العائد</div></div><div style="text-align:center;background:rgba(55,138,221,0.07);border-radius:8px;padding:7px;"><div style="font-size:12px;font-weight:800;color:#185FA5;">١٠ سنوات</div><div style="font-size:8px;color:var(--txt3);">المدة</div></div><div style="text-align:center;background:rgba(55,138,221,0.07);border-radius:8px;padding:7px;"><div style="font-size:12px;font-weight:800;color:#185FA5;">سمائل</div><div style="font-size:8px;color:var(--txt3);">الموقع</div></div></div><button class="btn-sm" style="background:#185FA5;" onclick="showSuc('سيتواصل معك الفريق قريباً')">عرض التفاصيل</button></div>
+    <div class="card ii" data-c="farm"><div style="display:flex;gap:8px;align-items:center;margin-bottom:9px;"><div class="ico igo"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 13V7M7 7C7 4.5 4.5 2.5 2.5 3.5M7 7C7 4.5 9.5 2.5 11.5 3.5" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/><path d="M1 13h12" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg></div><div style="flex:1;"><div style="font-size:12px;font-weight:700;color:var(--txt);">مزرعة - الجبل الأخضر</div><div style="font-size:10px;color:var(--txt3);">بهلاء · الداخلية</div></div><span class="tag tg">متاحة</span></div><div class="g3" style="margin-bottom:9px;"><div style="text-align:center;background:rgba(184,151,58,0.09);border-radius:8px;padding:7px;"><div style="font-size:14px;font-weight:900;color:var(--gold);">٦٪</div><div style="font-size:8px;color:var(--txt3);">العائد</div></div><div style="text-align:center;background:rgba(184,151,58,0.09);border-radius:8px;padding:7px;"><div style="font-size:12px;font-weight:800;color:var(--gold);">٢٠ سنة</div><div style="font-size:8px;color:var(--txt3);">المدة</div></div><div style="text-align:center;background:rgba(184,151,58,0.09);border-radius:8px;padding:7px;"><div style="font-size:12px;font-weight:800;color:var(--gold);">بهلاء</div><div style="font-size:8px;color:var(--txt3);">الموقع</div></div></div><button class="btn-sm" style="background:var(--gold);" onclick="showSuc('سيتواصل معك الفريق قريباً')">عرض التفاصيل</button></div>
+  </div>
+  <div class="bnav"><div class="ni" onclick="goTo('home')"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M1 6L6.5 1l5.5 5V12H8.5V8.5H4.5V12H1z" stroke="rgba(27,46,34,0.4)" stroke-width="1.2"/></svg></div><div class="ni-lbl">الرئيسية</div></div><div class="ni on" onclick="goTo('invest')"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 1l1.8 3.5H12L9 7.5l1.3 4L6.5 9.3 3.2 11.5 4.5 7.5 1.5 5h3.7z" stroke="#1A6B3A" stroke-width="1.1"/></svg></div><div class="ni-lbl">استثمر</div><div class="ni-dot"></div></div><div class="ni" onclick="goTo('map')"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="5.5" r="3.5" stroke="rgba(27,46,34,0.4)" stroke-width="1.2"/></svg></div><div class="ni-lbl">الخريطة</div></div><div class="ni" onclick="goTo('ai')"><div class="ni-ico" style="background:rgba(184,151,58,0.1);"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="5" r="3" stroke="#B8973A" stroke-width="1.2"/><path d="M2 12c0-2.5 2-4.5 4.5-4.5S11 9.5 11 12" stroke="#B8973A" stroke-width="1.2" stroke-linecap="round"/></svg></div><div class="ni-lbl" style="color:#B8973A;font-weight:700;">AI</div></div><div class="ni" onclick="goTo('connect')"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M11 8.8c0 .3-.3.5-.5.5H3.5L2 11.5V3.7c0-.3.2-.5.5-.5h8c.3 0 .5.2.5.5V8.8z" stroke="rgba(27,46,34,0.4)" stroke-width="1.2"/></svg></div><div class="ni-lbl">تواصل</div></div><div class="ni" onclick="openDrawer()"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 4h9M2 6.5h9M2 9h9" stroke="rgba(27,46,34,0.4)" stroke-width="1.2" stroke-linecap="round"/></svg></div><div class="ni-lbl">المزيد</div></div></div>
+</div>
+
+<!-- MAP -->
+<div class="screen" id="sc-map">
+  <div class="phdr"><button class="bk" onclick="goBack()"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M8.5 2L4 6.5l4.5 4.5" stroke="#1A6B3A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div><div class="ptit">خريطة الأصول</div><div class="psub">١٤٧ أصل · الداخلية</div></div><div onclick="openDrawer()" style="margin-left:auto;display:flex;flex-direction:column;gap:3px;cursor:pointer;padding:3px;"><div style="width:14px;height:2px;background:var(--g1);border-radius:1px;"></div><div style="width:10px;height:2px;background:var(--g1);border-radius:1px;"></div><div style="width:7px;height:2px;background:var(--g1);border-radius:1px;"></div></div></div>
+  <div style="flex:1;display:flex;flex-direction:column;overflow:hidden;">
+    <div style="background:#C8E6C9;position:relative;overflow:hidden;margin:8px 14px;border-radius:14px;border:1px solid rgba(26,107,58,0.2);flex:1;min-height:200px;">
+      <div style="position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,rgba(26,107,58,0.05) 0,rgba(26,107,58,0.05) 1px,transparent 1px,transparent 28px),repeating-linear-gradient(90deg,rgba(26,107,58,0.05) 0,rgba(26,107,58,0.05) 1px,transparent 1px,transparent 28px);"></div>
+      <div id="map-c" style="position:absolute;inset:0;"></div>
+      <div style="position:absolute;bottom:8px;right:8px;background:rgba(255,255,255,0.93);border:1px solid rgba(26,107,58,0.14);border-radius:9px;padding:5px 8px;font-size:8px;color:var(--txt3);display:flex;flex-direction:column;gap:3px;"><div style="display:flex;align-items:center;gap:4px;"><div style="width:7px;height:7px;border-radius:50%;background:var(--g1);"></div>ديني</div><div style="display:flex;align-items:center;gap:4px;"><div style="width:7px;height:7px;border-radius:50%;background:var(--gold);"></div>تجاري</div><div style="display:flex;align-items:center;gap:4px;"><div style="width:7px;height:7px;border-radius:50%;background:#378ADD;"></div>تعليمي</div><div style="display:flex;align-items:center;gap:4px;"><div style="width:7px;height:7px;border-radius:50%;background:#E24B4A;"></div>خيري</div></div>
+      <div id="map-tip" style="display:none;position:absolute;background:#fff;border:1.5px solid var(--g1);border-radius:10px;padding:9px 11px;font-size:10px;color:var(--txt);z-index:5;box-shadow:0 4px 14px rgba(26,107,58,0.18);min-width:130px;pointer-events:auto;font-family:Tajawal,sans-serif;"></div>
+    </div>
+    <div class="g4g" style="padding:0 14px 8px;"><div class="sc"><div style="font-size:14px;font-weight:900;color:var(--g1);">٦٢</div><div style="font-size:8px;color:var(--txt3);">أراضي</div></div><div class="sc"><div style="font-size:14px;font-weight:900;color:var(--gold);">٤٨</div><div style="font-size:8px;color:var(--txt3);">مباني</div></div><div class="sc"><div style="font-size:14px;font-weight:900;color:#378ADD;">٢٣</div><div style="font-size:8px;color:var(--txt3);">مزارع</div></div><div class="sc"><div style="font-size:14px;font-weight:900;color:#E24B4A;">١٤</div><div style="font-size:8px;color:var(--txt3);">مساجد</div></div></div>
+  </div>
+  <div class="bnav"><div class="ni" onclick="goTo('home')"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M1 6L6.5 1l5.5 5V12H8.5V8.5H4.5V12H1z" stroke="rgba(27,46,34,0.4)" stroke-width="1.2"/></svg></div><div class="ni-lbl">الرئيسية</div></div><div class="ni" onclick="goTo('invest')"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 1l1.8 3.5H12L9 7.5l1.3 4L6.5 9.3 3.2 11.5 4.5 7.5 1.5 5h3.7z" stroke="rgba(27,46,34,0.4)" stroke-width="1.1"/></svg></div><div class="ni-lbl">استثمر</div></div><div class="ni on" onclick="goTo('map')"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="5.5" r="3.5" stroke="#1A6B3A" stroke-width="1.2"/><circle cx="6.5" cy="5.5" r="1.3" fill="#1A6B3A"/></svg></div><div class="ni-lbl">الخريطة</div><div class="ni-dot"></div></div><div class="ni" onclick="goTo('ai')"><div class="ni-ico" style="background:rgba(184,151,58,0.1);"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="5" r="3" stroke="#B8973A" stroke-width="1.2"/></svg></div><div class="ni-lbl" style="color:#B8973A;font-weight:700;">AI</div></div><div class="ni" onclick="goTo('connect')"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M11 8.8c0 .3-.3.5-.5.5H3.5L2 11.5V3.7c0-.3.2-.5.5-.5h8c.3 0 .5.2.5.5V8.8z" stroke="rgba(27,46,34,0.4)" stroke-width="1.2"/></svg></div><div class="ni-lbl">تواصل</div></div><div class="ni" onclick="openDrawer()"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 4h9M2 6.5h9M2 9h9" stroke="rgba(27,46,34,0.4)" stroke-width="1.2" stroke-linecap="round"/></svg></div><div class="ni-lbl">المزيد</div></div></div>
+</div>
+
+<!-- MOSQUE -->
+<div class="screen" id="sc-mosque">
+  <div class="phdr"><button class="bk" onclick="goBack()"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M8.5 2L4 6.5l4.5 4.5" stroke="#1A6B3A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div><div class="ptit">صيانة المساجد</div><div class="psub">نظام البلاغات الذكي</div></div><div onclick="openDrawer()" style="margin-left:auto;display:flex;flex-direction:column;gap:3px;cursor:pointer;padding:3px;"><div style="width:14px;height:2px;background:var(--g1);border-radius:1px;"></div><div style="width:10px;height:2px;background:var(--g1);border-radius:1px;"></div><div style="width:7px;height:2px;background:var(--g1);border-radius:1px;"></div></div></div>
+  <div class="body">
+    <div class="g3"><div class="sc" style="background:rgba(220,80,80,0.07);"><div style="font-size:15px;font-weight:900;color:#E24B4A;">٣</div><div style="font-size:8px;color:var(--txt3);">بلاغات جديدة</div></div><div class="sc" style="background:rgba(184,151,58,0.1);"><div style="font-size:15px;font-weight:900;color:var(--gold);">٧</div><div style="font-size:8px;color:var(--txt3);">قيد الإجراء</div></div><div class="sc" style="background:rgba(26,107,58,0.07);"><div style="font-size:15px;font-weight:900;color:var(--g1);">٢٤</div><div style="font-size:8px;color:var(--txt3);">تم الإنجاز</div></div></div>
+    <div class="card" style="background:var(--bg2);">
+      <div style="font-size:11px;font-weight:700;color:var(--txt);margin-bottom:10px;">رفع بلاغ صيانة</div>
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        <input class="inp" placeholder="اسم المسجد">
+        <select class="inp"><option>نوع العطل</option><option>كهرباء</option><option>صيانة عامة</option><option>تكييف</option><option>صوت</option><option>إضاءة</option><option>نظافة</option><option>أخرى</option></select>
+        <select class="inp"><option>درجة الأولوية</option><option>عاجل</option><option>متوسط</option><option>عادي</option></select>
+        <textarea class="inp" placeholder="وصف المشكلة..."></textarea>
+        <div style="background:var(--g4);border:1.5px dashed rgba(26,107,58,0.28);border-radius:var(--rs);padding:10px;text-align:center;cursor:pointer;"><div style="font-size:10px;color:var(--txt3);">إرفاق صور</div><div style="font-size:9px;color:var(--txt4);">PNG, JPG حتى 5MB</div></div>
+        <button class="btn btn-g" onclick="showSuc('تم إرسال البلاغ بنجاح')">إرسال البلاغ</button>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 11px;background:rgba(220,80,80,0.05);border-radius:var(--rs);border:1px solid rgba(220,80,80,0.12);"><div><div style="font-size:11px;font-weight:700;color:var(--txt);">مسجد الجامع - نزوى</div><div style="font-size:9px;color:var(--txt3);">كهرباء · منذ ٢ ساعة</div></div><span class="tag tr">عاجل</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 11px;background:rgba(184,151,58,0.05);border-radius:var(--rs);border:1px solid rgba(184,151,58,0.12);"><div><div style="font-size:11px;font-weight:700;color:var(--txt);">مسجد الرسالة - سمائل</div><div style="font-size:9px;color:var(--txt3);">تكييف · أمس</div></div><span class="tag tgo">متوسط</span></div>
+    </div>
+  </div>
+  <div class="bnav"><div class="ni" onclick="goTo('home')"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M1 6L6.5 1l5.5 5V12H8.5V8.5H4.5V12H1z" stroke="rgba(27,46,34,0.4)" stroke-width="1.2"/></svg></div><div class="ni-lbl">الرئيسية</div></div><div class="ni" onclick="goTo('invest')"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 1l1.8 3.5H12L9 7.5l1.3 4L6.5 9.3 3.2 11.5 4.5 7.5 1.5 5h3.7z" stroke="rgba(27,46,34,0.4)" stroke-width="1.1"/></svg></div><div class="ni-lbl">استثمر</div></div><div class="ni on"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 1L8.5 3.5H12v.5L6.5 6 1 4.5V4h3z" stroke="#1A6B3A" stroke-width="1.1" stroke-linejoin="round"/><path d="M2.5 5v6M10.5 5v6M1 11h11" stroke="#1A6B3A" stroke-width="1.1" stroke-linecap="round"/></svg></div><div class="ni-lbl">مساجد</div><div class="ni-dot"></div></div><div class="ni" onclick="goTo('ai')"><div class="ni-ico" style="background:rgba(184,151,58,0.1);"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="5" r="3" stroke="#B8973A" stroke-width="1.2"/></svg></div><div class="ni-lbl" style="color:#B8973A;font-weight:700;">AI</div></div><div class="ni" onclick="goTo('connect')"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M11 8.8c0 .3-.3.5-.5.5H3.5L2 11.5V3.7c0-.3.2-.5.5-.5h8c.3 0 .5.2.5.5V8.8z" stroke="rgba(27,46,34,0.4)" stroke-width="1.2"/></svg></div><div class="ni-lbl">تواصل</div></div><div class="ni" onclick="openDrawer()"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 4h9M2 6.5h9M2 9h9" stroke="rgba(27,46,34,0.4)" stroke-width="1.2" stroke-linecap="round"/></svg></div><div class="ni-lbl">المزيد</div></div></div>
+</div>
+
+<!-- EV -->
+<div class="screen" id="sc-ev">
+  <div class="phdr"><button class="bk" onclick="goBack()"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M8.5 2L4 6.5l4.5 4.5" stroke="#1A6B3A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div><div class="ptit">محطات الشحن</div><div class="psub">مواقف الأوقاف · الداخلية</div></div><div onclick="openDrawer()" style="margin-left:auto;display:flex;flex-direction:column;gap:3px;cursor:pointer;padding:3px;"><div style="width:14px;height:2px;background:var(--g1);border-radius:1px;"></div><div style="width:10px;height:2px;background:var(--g1);border-radius:1px;"></div><div style="width:7px;height:2px;background:var(--g1);border-radius:1px;"></div></div></div>
+  <div style="flex:1;display:flex;flex-direction:column;overflow:hidden;">
+    <div class="body" style="flex:none;padding-bottom:4px;gap:7px;">
+      <div class="g3"><div class="sc"><div style="font-size:14px;font-weight:900;color:var(--g1);">١٩</div><div style="font-size:8px;color:var(--txt3);">محطة نشطة</div></div><div class="sc"><div style="font-size:14px;font-weight:900;color:#378ADD;">١٢</div><div style="font-size:8px;color:var(--txt3);">متاحة الآن</div></div><div class="sc"><div style="font-size:14px;font-weight:900;color:#E24B4A;">٤</div><div style="font-size:8px;color:var(--txt3);">قيد الاستخدام</div></div></div>
+    </div>
+    <div style="background:#C8E6C9;position:relative;overflow:hidden;margin:0 14px;border-radius:14px;border:1px solid rgba(26,107,58,0.2);height:150px;flex-shrink:0;">
+      <div style="position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,rgba(26,107,58,0.05) 0,rgba(26,107,58,0.05) 1px,transparent 1px,transparent 28px),repeating-linear-gradient(90deg,rgba(26,107,58,0.05) 0,rgba(26,107,58,0.05) 1px,transparent 1px,transparent 28px);"></div>
+      <div id="ev-c" style="position:absolute;inset:0;"></div>
+      <div style="position:absolute;bottom:8px;right:8px;background:rgba(255,255,255,0.92);border:1px solid rgba(26,107,58,0.15);border-radius:9px;padding:5px 8px;display:flex;flex-direction:column;gap:2px;"><div style="display:flex;align-items:center;gap:4px;font-size:8px;color:var(--txt3);"><div style="width:7px;height:7px;border-radius:50%;background:var(--g1);"></div>متاحة</div><div style="display:flex;align-items:center;gap:4px;font-size:8px;color:var(--txt3);"><div style="width:7px;height:7px;border-radius:50%;background:#E24B4A;"></div>مشغولة</div></div>
+      <div id="ev-tip" style="display:none;position:absolute;background:#fff;border:1.5px solid var(--g1);border-radius:10px;padding:8px 10px;font-size:10px;color:var(--txt);z-index:5;min-width:110px;pointer-events:auto;font-family:Tajawal,sans-serif;"></div>
+    </div>
+    <div class="body" style="flex:1;padding-top:8px;gap:7px;">
+      <div class="card" style="padding:10px 12px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><div style="display:flex;gap:7px;align-items:center;"><div class="ico ite" style="width:28px;height:28px;border-radius:8px;"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4.5 1v4H3l3 4.5L9 5H7.5V1H4.5z" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg></div><div><div style="font-size:11px;font-weight:700;color:var(--txt);">موقف نزوى الرئيسي</div><div style="font-size:9px;color:var(--txt3);">شاحن سريع · ٢٢kW</div></div></div><span class="tag tg">متاحة</span></div><div style="display:flex;gap:6px;"><button class="btn-sm" style="flex:1;font-size:10px;padding:6px;" onclick="showSuc('تم حجز المحطة بنجاح')">حجز</button><button class="btn-sm" style="flex:1;font-size:10px;padding:6px;background:#185FA5;" onclick="showSuc('جاري فتح الموقع...')">الموقع</button></div></div>
+      <div class="card" style="padding:10px 12px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><div style="display:flex;gap:7px;align-items:center;"><div class="ico ird" style="width:28px;height:28px;border-radius:8px;"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4.5 1v4H3l3 4.5L9 5H7.5V1H4.5z" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg></div><div><div style="font-size:11px;font-weight:700;color:var(--txt);">موقف سمائل</div><div style="font-size:9px;color:var(--txt3);">شاحن عادي · ٧.٤kW</div></div></div><span class="tag tr">مشغولة</span></div><div style="display:flex;gap:6px;"><button class="btn-sm" style="flex:1;font-size:10px;padding:6px;background:#999;" onclick="showSuc('المحطة مشغولة حالياً')">غير متاحة</button><button class="btn-sm" style="flex:1;font-size:10px;padding:6px;background:#185FA5;" onclick="showSuc('جاري فتح الموقع...')">الموقع</button></div></div>
+    </div>
+  </div>
+  <div class="bnav"><div class="ni" onclick="goTo('home')"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M1 6L6.5 1l5.5 5V12H8.5V8.5H4.5V12H1z" stroke="rgba(27,46,34,0.4)" stroke-width="1.2"/></svg></div><div class="ni-lbl">الرئيسية</div></div><div class="ni" onclick="goTo('invest')"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 1l1.8 3.5H12L9 7.5l1.3 4L6.5 9.3 3.2 11.5 4.5 7.5 1.5 5h3.7z" stroke="rgba(27,46,34,0.4)" stroke-width="1.1"/></svg></div><div class="ni-lbl">استثمر</div></div><div class="ni" onclick="goTo('map')"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="5.5" r="3.5" stroke="rgba(27,46,34,0.4)" stroke-width="1.2"/></svg></div><div class="ni-lbl">الخريطة</div></div><div class="ni" onclick="goTo('ai')"><div class="ni-ico" style="background:rgba(184,151,58,0.1);"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="5" r="3" stroke="#B8973A" stroke-width="1.2"/></svg></div><div class="ni-lbl" style="color:#B8973A;font-weight:700;">AI</div></div><div class="ni on"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M4.5 1v4.5H3l3.5 5 3.5-5H8.5V1H4.5z" stroke="#1A6B3A" stroke-width="1.2" stroke-linejoin="round"/></svg></div><div class="ni-lbl">شحن</div><div class="ni-dot"></div></div><div class="ni" onclick="openDrawer()"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 4h9M2 6.5h9M2 9h9" stroke="rgba(27,46,34,0.4)" stroke-width="1.2" stroke-linecap="round"/></svg></div><div class="ni-lbl">المزيد</div></div></div>
+</div>
+
+<!-- CONNECT -->
+<div class="screen" id="sc-connect">
+  <div class="phdr"><button class="bk" onclick="goBack()"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M8.5 2L4 6.5l4.5 4.5" stroke="#1A6B3A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div><div class="ptit">التواصل</div><div class="psub">نبني شراكات ناجحة</div></div></div>
+  <div class="body">
+    <div class="g3"><div class="sc" style="background:rgba(26,107,58,0.07);"><div style="font-size:8px;font-weight:700;color:var(--g1);">+٩٦٨ ٢٤٥٣٢١٥٣</div><div style="font-size:8px;color:var(--txt3);">الهاتف</div></div><div class="sc" style="background:rgba(55,138,221,0.07);"><div style="font-size:7px;font-weight:700;color:#185FA5;">info@waqf.om</div><div style="font-size:8px;color:var(--txt3);">البريد</div></div><div class="sc" style="background:rgba(184,151,58,0.08);"><div style="font-size:9px;font-weight:700;color:var(--gold);">دعم فوري</div><div style="font-size:8px;color:var(--txt3);">٢٤/٧</div></div></div>
+    <div class="card" style="background:var(--bg2);">
+      <div style="font-size:11px;font-weight:700;color:var(--txt);margin-bottom:9px;">نموذج المراسلة</div>
+      <div style="display:flex;flex-direction:column;gap:7px;"><input class="inp" placeholder="الاسم الكامل"><input class="inp" placeholder="البريد الإلكتروني"><input class="inp" placeholder="رقم الجوال"><input class="inp" placeholder="الموضوع"><textarea class="inp" placeholder="الرسالة..."></textarea><button class="btn btn-g" onclick="showSuc('تم إرسال رسالتك بنجاح')">إرسال الرسالة</button></div>
+    </div>
+  </div>
+  <div class="bnav"><div class="ni" onclick="goTo('home')"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M1 6L6.5 1l5.5 5V12H8.5V8.5H4.5V12H1z" stroke="rgba(27,46,34,0.4)" stroke-width="1.2"/></svg></div><div class="ni-lbl">الرئيسية</div></div><div class="ni" onclick="goTo('invest')"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 1l1.8 3.5H12L9 7.5l1.3 4L6.5 9.3 3.2 11.5 4.5 7.5 1.5 5h3.7z" stroke="rgba(27,46,34,0.4)" stroke-width="1.1"/></svg></div><div class="ni-lbl">استثمر</div></div><div class="ni" onclick="goTo('map')"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="5.5" r="3.5" stroke="rgba(27,46,34,0.4)" stroke-width="1.2"/></svg></div><div class="ni-lbl">الخريطة</div></div><div class="ni" onclick="goTo('ai')"><div class="ni-ico" style="background:rgba(184,151,58,0.1);"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="5" r="3" stroke="#B8973A" stroke-width="1.2"/></svg></div><div class="ni-lbl" style="color:#B8973A;font-weight:700;">AI</div></div><div class="ni on" onclick="goTo('connect')"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M11 8.8c0 .3-.3.5-.5.5H3.5L2 11.5V3.7c0-.3.2-.5.5-.5h8c.3 0 .5.2.5.5V8.8z" stroke="#1A6B3A" stroke-width="1.2"/></svg></div><div class="ni-lbl">تواصل</div><div class="ni-dot"></div></div><div class="ni" onclick="openDrawer()"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 4h9M2 6.5h9M2 9h9" stroke="rgba(27,46,34,0.4)" stroke-width="1.2" stroke-linecap="round"/></svg></div><div class="ni-lbl">المزيد</div></div></div>
+</div>
+
+<!-- DONATE -->
+<div class="screen" id="sc-donate">
+  <div class="phdr"><button class="bk" onclick="goBack()"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M8.5 2L4 6.5l4.5 4.5" stroke="#1A6B3A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div><div class="ptit">صناديق التبرعات</div><div class="psub">تبرع أو أهدِ لمن تحب</div></div><div onclick="openDrawer()" style="margin-left:auto;display:flex;flex-direction:column;gap:3px;cursor:pointer;padding:3px;"><div style="width:14px;height:2px;background:var(--g1);border-radius:1px;"></div><div style="width:10px;height:2px;background:var(--g1);border-radius:1px;"></div><div style="width:7px;height:2px;background:var(--g1);border-radius:1px;"></div></div></div>
+  <div class="body">
+    <div class="g3"><div class="sc"><div style="font-size:13px;font-weight:900;color:var(--g1);">١٢٤٠</div><div style="font-size:8px;color:var(--txt3);">متبرع</div></div><div class="sc"><div style="font-size:13px;font-weight:900;color:var(--gold);">٨</div><div style="font-size:8px;color:var(--txt3);">مشاريع نشطة</div></div><div class="sc"><div style="font-size:13px;font-weight:900;color:#378ADD;">٨٥.٤K</div><div style="font-size:8px;color:var(--txt3);">إجمالي ر.ع</div></div></div>
+    <div style="background:linear-gradient(135deg,#0D2818,#1A6B3A);border-radius:var(--r);padding:13px;box-shadow:0 4px 14px rgba(13,40,24,0.28);"><div style="font-size:10px;color:rgba(255,255,255,0.6);margin-bottom:3px;">إجمالي التبرعات</div><div style="font-size:22px;font-weight:900;color:#D4AF37;">٨٥,٤٠٠ ر.ع</div><div style="height:5px;background:rgba(255,255,255,0.15);border-radius:5px;margin:7px 0 4px;overflow:hidden;"><div style="width:85%;height:5px;background:#D4AF37;border-radius:5px;"></div></div><div style="display:flex;justify-content:space-between;font-size:9px;color:rgba(255,255,255,0.5);"><span>٨٥٪</span><span>١٤,٦٠٠ ر.ع متبقية</span></div></div>
+    <div style="background:linear-gradient(135deg,rgba(13,40,24,0.95),rgba(26,107,58,0.9));border-radius:14px;padding:13px 15px;cursor:pointer;position:relative;overflow:hidden;box-shadow:0 4px 16px rgba(13,40,24,0.28);" onclick="goTo('gift')">
+      <div style="position:absolute;top:-15px;left:-15px;width:65px;height:65px;border-radius:50%;background:rgba(212,175,55,0.1);"></div>
+      <div style="position:absolute;bottom:-20px;right:-10px;width:75px;height:75px;border-radius:50%;background:rgba(212,175,55,0.07);"></div>
+      <div style="display:flex;align-items:center;gap:11px;position:relative;z-index:1;">
+        <div style="width:42px;height:42px;border-radius:13px;background:rgba(212,175,55,0.18);border:1.5px solid rgba(212,175,55,0.38);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="8" width="16" height="10" rx="2" stroke="#D4AF37" stroke-width="1.4"/><path d="M10 8V18M2 12h16" stroke="#D4AF37" stroke-width="1.2" stroke-linecap="round"/><path d="M10 8C10 8 7.5 6 7.5 4.5a2.5 2.5 0 015 0C12.5 6 10 8 10 8z" stroke="#D4AF37" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div style="flex:1;">
+          <div style="font-size:13px;font-weight:800;color:#D4AF37;margin-bottom:2px;">أهدِ تبرعاً لمن تحب</div>
+          <div style="font-size:10px;color:rgba(255,255,255,0.6);">تبرع بنية شخص آخر وأرسل له بطاقة إهداء</div>
+        </div>
+        <div style="background:rgba(212,175,55,0.2);border-radius:20px;padding:5px 10px;font-size:9px;font-weight:700;color:#D4AF37;flex-shrink:0;">جرّب</div>
+      </div>
+    </div>
+    <div class="g2">
+      <div class="csm" style="cursor:pointer;" onclick="openDonateModal('بناء مسجد')"><div class="ico ig" style="width:26px;height:26px;border-radius:8px;margin-bottom:5px;"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M5.5 1L7 3.5h3.5v.5L5.5 6 2 5V4h2z" stroke="#fff" stroke-width="1" stroke-linejoin="round"/><path d="M2.5 5v5M9.5 5v5M1 10h9" stroke="#fff" stroke-width="1" stroke-linecap="round"/></svg></div><div style="font-size:10px;font-weight:700;color:var(--txt);">بناء مسجد</div><div class="pb" style="margin-top:3px;"><div class="pf" style="width:92%;background:var(--g1);"></div></div><div style="font-size:8px;color:var(--txt3);margin-top:2px;">٩٢٪</div></div>
+      <div class="csm" style="cursor:pointer;" onclick="openDonateModal('كفالة الأيتام')"><div class="ico ird" style="width:26px;height:26px;border-radius:8px;margin-bottom:5px;"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M5.5 10C3.5 8.5 2 7 2 5a2 2 0 013.5-1.4A2 2 0 019 5c0 2-1.5 3.5-3.5 5z" stroke="#fff" stroke-width="1.2"/></svg></div><div style="font-size:10px;font-weight:700;color:var(--txt);">كفالة الأيتام</div><div class="pb" style="margin-top:3px;"><div class="pf" style="width:78%;background:#E24B4A;"></div></div><div style="font-size:8px;color:var(--txt3);margin-top:2px;">٧٨٪</div></div>
+      <div class="csm" style="cursor:pointer;" onclick="openDonateModal('إفطار صائم')"><div class="ico igo" style="width:26px;height:26px;border-radius:8px;margin-bottom:5px;"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"><circle cx="5.5" cy="5.5" r="3.5" stroke="#fff" stroke-width="1.1"/><path d="M3.5 5.5h4M5.5 3.5v4" stroke="#fff" stroke-width="1" stroke-linecap="round"/></svg></div><div style="font-size:10px;font-weight:700;color:var(--txt);">إفطار صائم</div><div class="pb" style="margin-top:3px;"><div class="pf" style="width:80%;background:var(--gold);"></div></div><div style="font-size:8px;color:var(--txt3);margin-top:2px;">٨٠٪</div></div>
+      <div class="csm" style="cursor:pointer;" onclick="openDonateModal('دعم التعليم')"><div class="ico ite" style="width:26px;height:26px;border-radius:8px;margin-bottom:5px;"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M5.5 1.5L10 4 5.5 6.5 1 4z" stroke="#fff" stroke-width="1" stroke-linejoin="round"/></svg></div><div style="font-size:10px;font-weight:700;color:var(--txt);">دعم التعليم</div><div class="pb" style="margin-top:3px;"><div class="pf" style="width:45%;background:#1DA896;"></div></div><div style="font-size:8px;color:var(--txt3);margin-top:2px;">٤٥٪</div></div>
+      <div class="csm" style="cursor:pointer;" onclick="openDonateModal('حفر الآبار')"><div class="ico ibl" style="width:26px;height:26px;border-radius:8px;margin-bottom:5px;"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"><circle cx="5.5" cy="4.5" r="2.5" stroke="#fff" stroke-width="1.1"/><path d="M5.5 7v3M4 10h3" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/></svg></div><div style="font-size:10px;font-weight:700;color:var(--txt);">حفر الآبار</div><div class="pb" style="margin-top:3px;"><div class="pf" style="width:69%;background:#378ADD;"></div></div><div style="font-size:8px;color:var(--txt3);margin-top:2px;">٦٩٪</div></div>
+      <div class="csm" style="cursor:pointer;" onclick="openDonateModal('طباعة المصاحف')"><div class="ico ipu" style="width:26px;height:26px;border-radius:8px;margin-bottom:5px;"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"><rect x="1.5" y="1" width="8" height="9" rx="1.5" stroke="#fff" stroke-width="1.1"/><path d="M3.5 4h4M3.5 6h4M3.5 8h2" stroke="#fff" stroke-width="1" stroke-linecap="round"/></svg></div><div style="font-size:10px;font-weight:700;color:var(--txt);">طباعة المصاحف</div><div class="pb" style="margin-top:3px;"><div class="pf" style="width:83%;background:#7B5CE5;"></div></div><div style="font-size:8px;color:var(--txt3);margin-top:2px;">٨٣٪</div></div>
+    </div>
+    <div style="background:linear-gradient(135deg,rgba(26,107,58,0.07),rgba(184,151,58,0.07));border:1px solid rgba(26,107,58,0.13);border-radius:var(--r);padding:12px 14px;"><div style="font-size:12px;font-weight:800;color:var(--g1);margin-bottom:5px;">تأثير تبرعاتكم</div><div style="font-size:11px;color:var(--txt2);line-height:1.7;">بفضل تبرعاتكم السخية تمكّنا من إكمال أكثر من <span style="color:var(--g1);font-weight:700;">32 مشروع وقف</span> خلال العام الماضي، وخدمة أكثر من <span style="color:var(--g1);font-weight:700;">5000 مستفيد</span>.</div></div>
+  </div>
+  <div class="bnav"><div class="ni" onclick="goTo('home')"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M1 6L6.5 1l5.5 5V12H8.5V8.5H4.5V12H1z" stroke="rgba(27,46,34,0.4)" stroke-width="1.2"/></svg></div><div class="ni-lbl">الرئيسية</div></div><div class="ni on"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 12C4 10 2 8 2 6a2.8 2.8 0 014.5-2A2.8 2.8 0 0111 6c0 2-2 4-4.5 6z" stroke="#1A6B3A" stroke-width="1.2"/><circle cx="6.5" cy="6" r="1.2" fill="#1A6B3A"/></svg></div><div class="ni-lbl">التبرعات</div><div class="ni-dot"></div></div><div class="ni" onclick="goTo('gift')"><div class="ni-ico" style="background:rgba(184,151,58,0.1);"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x="1.5" y="5" width="10" height="7" rx="1.5" stroke="#B8973A" stroke-width="1.2"/><path d="M6.5 5V12M1.5 7.5h10" stroke="#B8973A" stroke-width="1.1" stroke-linecap="round"/><path d="M6.5 5C6.5 5 5 4 5 3a1.5 1.5 0 013 0c0 1-1.5 2-1.5 2z" stroke="#B8973A" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="ni-lbl" style="color:#B8973A;font-weight:700;">إهداء</div></div><div class="ni" onclick="goTo('ai')"><div class="ni-ico" style="background:rgba(184,151,58,0.1);"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="5" r="3" stroke="#B8973A" stroke-width="1.2"/></svg></div><div class="ni-lbl" style="color:#B8973A;font-weight:700;">AI</div></div><div class="ni" onclick="goTo('connect')"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M11 8.8c0 .3-.3.5-.5.5H3.5L2 11.5V3.7c0-.3.2-.5.5-.5h8c.3 0 .5.2.5.5V8.8z" stroke="rgba(27,46,34,0.4)" stroke-width="1.2"/></svg></div><div class="ni-lbl">تواصل</div></div><div class="ni" onclick="openDrawer()"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 4h9M2 6.5h9M2 9h9" stroke="rgba(27,46,34,0.4)" stroke-width="1.2" stroke-linecap="round"/></svg></div><div class="ni-lbl">المزيد</div></div></div>
+</div>
+
+<!-- GIFT DONATION SCREEN -->
+<div class="screen" id="sc-gift">
+  <div class="phdr"><button class="bk" onclick="goTo('donate')"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M8.5 2L4 6.5l4.5 4.5" stroke="#1A6B3A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div><div class="ptit">إهداء تبرع</div><div class="psub">أهدِ خيراً لمن تحب</div></div></div>
+  <div class="body">
+    <div style="background:linear-gradient(135deg,#0D2818,#1A5C30);border-radius:14px;padding:16px;text-align:center;position:relative;overflow:hidden;">
+      <div style="position:absolute;top:-20px;right:-20px;width:75px;height:75px;border-radius:50%;background:rgba(212,175,55,0.1);"></div>
+      <div style="position:absolute;bottom:-25px;left:-15px;width:85px;height:85px;border-radius:50%;background:rgba(212,175,55,0.07);"></div>
+      <div style="position:relative;z-index:1;">
+        <div style="width:50px;height:50px;border-radius:15px;background:rgba(212,175,55,0.18);border:2px solid rgba(212,175,55,0.35);display:flex;align-items:center;justify-content:center;margin:0 auto 9px;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="2" y="9" width="20" height="13" rx="2.5" stroke="#D4AF37" stroke-width="1.5"/><path d="M12 9V22M2 14h20" stroke="#D4AF37" stroke-width="1.3" stroke-linecap="round"/><path d="M12 9C12 9 9 7 9 5a3 3 0 016 0c0 2-3 4-3 4z" stroke="#D4AF37" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div style="font-size:14px;font-weight:800;color:#D4AF37;margin-bottom:3px;">أهدِ خيراً لمن تحب</div>
+        <div style="font-size:10px;color:rgba(255,255,255,0.6);">تبرع بنية شخص آخر وأرسل له بطاقة إهداء جميلة</div>
+      </div>
+    </div>
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;"><div style="width:22px;height:22px;border-radius:50%;background:var(--g1);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span style="font-size:11px;font-weight:800;color:#fff;">١</span></div><div style="font-size:13px;font-weight:800;color:var(--txt);">اختر نوع التبرع</div></div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;" id="gift-fund-pills">
+        <span class="pill a" onclick="gSelFund(this,'إفطار صائم')">إفطار صائم</span>
+        <span class="pill i" onclick="gSelFund(this,'بناء مسجد')">بناء مسجد</span>
+        <span class="pill i" onclick="gSelFund(this,'كفالة الأيتام')">كفالة الأيتام</span>
+        <span class="pill i" onclick="gSelFund(this,'حفر الآبار')">حفر الآبار</span>
+        <span class="pill i" onclick="gSelFund(this,'طباعة المصاحف')">طباعة المصاحف</span>
+        <span class="pill i" onclick="gSelFund(this,'دعم التعليم')">دعم التعليم</span>
+      </div>
+      <div style="margin-top:9px;background:var(--g4);border-radius:9px;padding:8px 11px;display:flex;align-items:center;gap:8px;">
+        <div class="ico igo" style="width:26px;height:26px;border-radius:8px;flex-shrink:0;"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"><circle cx="5.5" cy="5.5" r="3.5" stroke="#fff" stroke-width="1.1"/><path d="M3.5 5.5h4M5.5 3.5v4" stroke="#fff" stroke-width="1" stroke-linecap="round"/></svg></div>
+        <div><div style="font-size:11px;font-weight:700;color:var(--txt);" id="g-sel-fund">إفطار صائم</div><div style="font-size:9px;color:var(--txt3);" id="g-sel-desc">إطعام الصائمين في شهر رمضان المبارك</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;"><div style="width:22px;height:22px;border-radius:50%;background:var(--g1);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span style="font-size:11px;font-weight:800;color:#fff;">٢</span></div><div style="font-size:13px;font-weight:800;color:var(--txt);">اختر المبلغ</div></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;" id="g-amt-grid">
+        <div class="amt-btn sel" onclick="gSelAmt(this,'١٠')"><div style="font-size:14px;font-weight:800;color:var(--g1);">١٠</div><div style="font-size:9px;color:var(--txt3);">ر.ع</div></div>
+        <div class="amt-btn" onclick="gSelAmt(this,'٢٥')"><div style="font-size:14px;font-weight:800;color:var(--txt);">٢٥</div><div style="font-size:9px;color:var(--txt3);">ر.ع</div></div>
+        <div class="amt-btn" onclick="gSelAmt(this,'٥٠')"><div style="font-size:14px;font-weight:800;color:var(--txt);">٥٠</div><div style="font-size:9px;color:var(--txt3);">ر.ع</div></div>
+        <div class="amt-btn" onclick="gSelAmt(this,'١٠٠')"><div style="font-size:14px;font-weight:800;color:var(--txt);">١٠٠</div><div style="font-size:9px;color:var(--txt3);">ر.ع</div></div>
+        <div class="amt-btn" onclick="gSelAmt(this,'٢٥٠')"><div style="font-size:14px;font-weight:800;color:var(--txt);">٢٥٠</div><div style="font-size:9px;color:var(--txt3);">ر.ع</div></div>
+        <div class="amt-btn" onclick="gSelAmt(this,'other')"><div style="font-size:11px;font-weight:700;color:var(--txt3);">مبلغ آخر</div><div style="font-size:8px;color:var(--txt4);">يدوي</div></div>
+      </div>
+      <div id="g-custom-wrap" style="display:none;margin-top:8px;"><input class="inp" id="g-custom-amt" placeholder="أدخل المبلغ بالريال العُماني..." oninput="gUpdatePreview()"></div>
+    </div>
+    <div class="card" style="border-color:rgba(212,175,55,0.3);background:linear-gradient(135deg,rgba(212,175,55,0.04),rgba(26,107,58,0.03));">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:11px;">
+        <div style="width:22px;height:22px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span style="font-size:11px;font-weight:800;color:#fff;">٣</span></div>
+        <div style="font-size:13px;font-weight:800;color:var(--txt);">بيانات الإهداء</div>
+        <div style="background:rgba(184,151,58,0.15);border-radius:20px;padding:3px 9px;font-size:9px;font-weight:700;color:var(--gold);">اختياري</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div><div style="font-size:11px;color:var(--txt3);margin-bottom:4px;">اسم المُهدى إليه</div><input class="inp" id="g-name" placeholder="مثال: والدي، أمي، صديقي أحمد..." oninput="gUpdatePreview()"></div>
+        <div><div style="font-size:11px;color:var(--txt3);margin-bottom:4px;">مناسبة الإهداء</div>
+          <select class="inp" id="g-occasion">
+            <option value="">اختر المناسبة</option>
+            <option>هدية عامة</option>
+            <option>عن روح متوفى</option>
+            <option>مناسبة زواج</option>
+            <option>مناسبة ميلاد</option>
+            <option>شفاء مريض</option>
+            <option>بداية مشروع جديد</option>
+            <option>تهنئة بمولود</option>
+            <option>رمضان الكريم</option>
+          </select>
+        </div>
+        <div><div style="font-size:11px;color:var(--txt3);margin-bottom:4px;">رسالة الإهداء</div><textarea class="inp" id="g-msg" placeholder="اكتب رسالتك الخاصة هنا...&#10;مثال: أهديك هذا التبرع الصغير..."></textarea></div>
+        <div style="background:rgba(26,107,58,0.05);border-radius:10px;padding:10px 12px;">
+          <div style="font-size:11px;font-weight:700;color:var(--txt);margin-bottom:7px;">إرسال إشعار للمُهدى إليه</div>
+          <div style="display:flex;background:var(--bg2);border-radius:50px;padding:3px;gap:2px;" id="g-notify-tog">
+            <button style="flex:1;padding:6px;border-radius:50px;font-size:10px;font-weight:700;border:none;cursor:pointer;font-family:inherit;background:var(--g1);color:#fff;box-shadow:0 2px 7px rgba(26,107,58,0.28);" onclick="gSetNotify(this,'none')">بدون إشعار</button>
+            <button style="flex:1;padding:6px;border-radius:50px;font-size:10px;font-weight:700;border:none;cursor:pointer;font-family:inherit;background:transparent;color:var(--txt3);" onclick="gSetNotify(this,'whatsapp')">واتساب</button>
+            <button style="flex:1;padding:6px;border-radius:50px;font-size:10px;font-weight:700;border:none;cursor:pointer;font-family:inherit;background:transparent;color:var(--txt3);" onclick="gSetNotify(this,'sms')">SMS</button>
+          </div>
+          <div id="g-notify-inp" style="display:none;margin-top:8px;"><input class="inp" placeholder="أدخل رقم الجوال..."></div>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="border-color:rgba(212,175,55,0.25);">
+      <div style="font-size:11px;font-weight:700;color:var(--gold);margin-bottom:9px;">معاينة بطاقة الإهداء</div>
+      <div style="background:linear-gradient(135deg,#0D2818,#1A6B3A);border-radius:12px;padding:13px;text-align:center;position:relative;overflow:hidden;">
+        <div style="position:absolute;top:-10px;right:-10px;width:45px;height:45px;border-radius:50%;background:rgba(212,175,55,0.1);"></div>
+        <div style="font-family:'Amiri',serif;font-size:14px;color:#D4AF37;margin-bottom:5px;">هدية وقفية</div>
+        <div style="font-size:10px;color:rgba(255,255,255,0.7);margin-bottom:7px;">تبرع بـ <span style="color:#D4AF37;font-weight:700;" id="g-prev-amt">١٠ ر.ع</span> في صندوق <span style="color:#D4AF37;font-weight:700;" id="g-prev-fund">إفطار صائم</span></div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.85);font-weight:700;" id="g-prev-name">إهداءً لك من أحد المحبين</div>
+        <div style="font-size:9px;color:rgba(255,255,255,0.45);margin-top:6px;">مداد الوقف · أوقاف محافظة الداخلية</div>
+      </div>
+    </div>
+    <button class="btn btn-go" onclick="gSubmit()">إرسال الإهداء</button>
+    <div style="text-align:center;font-size:10px;color:var(--txt3);padding:4px 0;">جزاكم الله خيراً · كل هدية وقفية صدقة جارية</div>
+  </div>
+  <div class="bnav"><div class="ni" onclick="goTo('home')"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M1 6L6.5 1l5.5 5V12H8.5V8.5H4.5V12H1z" stroke="rgba(27,46,34,0.4)" stroke-width="1.2"/></svg></div><div class="ni-lbl">الرئيسية</div></div><div class="ni" onclick="goTo('donate')"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 12C4 10 2 8 2 6a2.8 2.8 0 014.5-2A2.8 2.8 0 0111 6c0 2-2 4-4.5 6z" stroke="rgba(27,46,34,0.4)" stroke-width="1.2"/></svg></div><div class="ni-lbl">التبرعات</div></div><div class="ni on"><div class="ni-ico" style="background:rgba(184,151,58,0.15);"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x="1.5" y="5" width="10" height="7" rx="1.5" stroke="#B8973A" stroke-width="1.2"/><path d="M6.5 5V12M1.5 7.5h10" stroke="#B8973A" stroke-width="1.1" stroke-linecap="round"/><path d="M6.5 5C6.5 5 5 4 5 3a1.5 1.5 0 013 0c0 1-1.5 2-1.5 2z" stroke="#B8973A" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="ni-lbl" style="color:#B8973A;font-weight:700;">إهداء</div><div class="ni-dot" style="background:#B8973A;"></div></div><div class="ni" onclick="goTo('ai')"><div class="ni-ico" style="background:rgba(184,151,58,0.1);"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="5" r="3" stroke="#B8973A" stroke-width="1.2"/></svg></div><div class="ni-lbl" style="color:#B8973A;font-weight:700;">AI</div></div><div class="ni" onclick="goTo('connect')"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M11 8.8c0 .3-.3.5-.5.5H3.5L2 11.5V3.7c0-.3.2-.5.5-.5h8c.3 0 .5.2.5.5V8.8z" stroke="rgba(27,46,34,0.4)" stroke-width="1.2"/></svg></div><div class="ni-lbl">تواصل</div></div><div class="ni" onclick="openDrawer()"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 4h9M2 6.5h9M2 9h9" stroke="rgba(27,46,34,0.4)" stroke-width="1.2" stroke-linecap="round"/></svg></div><div class="ni-lbl">المزيد</div></div></div>
+</div>
+
+<!-- PROJECTS -->
+<div class="screen" id="sc-projects">
+  <div class="phdr"><button class="bk" onclick="goBack()"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M8.5 2L4 6.5l4.5 4.5" stroke="#1A6B3A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div><div class="ptit">المشاريع الوقفية</div><div class="psub">الداخلية</div></div></div>
+  <div class="body">
+    <div class="g4g"><div class="sc"><div style="font-size:13px;font-weight:900;color:var(--g1);">٦</div><div style="font-size:8px;color:var(--txt3);">نشطة</div></div><div class="sc"><div style="font-size:13px;font-weight:900;color:var(--gold);">٤</div><div style="font-size:8px;color:var(--txt3);">قيد التنفيذ</div></div><div class="sc"><div style="font-size:13px;font-weight:900;color:#378ADD;">٨</div><div style="font-size:8px;color:var(--txt3);">مكتملة</div></div><div class="sc"><div style="font-size:13px;font-weight:900;color:#7B5CE5;">٣</div><div style="font-size:8px;color:var(--txt3);">مستقبلية</div></div></div>
+    <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><div style="display:flex;gap:7px;align-items:center;"><div class="ico ig" style="width:28px;height:28px;border-radius:9px;"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><rect x="1" y="1" width="10" height="10" rx="2" stroke="#fff" stroke-width="1.1"/><path d="M3.5 6l2.5 2.5 3.5-4" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div style="font-size:12px;font-weight:700;color:var(--txt);">مجمع نزوى الوقفي</div><div style="font-size:9px;color:var(--txt3);">نزوى · ٢٠٢٤–٢٠٢٦</div></div></div><span class="tag tg">٦٥٪</span></div><div class="pb"><div class="pf" style="width:65%;background:var(--g1);"></div></div><div style="display:flex;justify-content:space-between;margin-top:7px;align-items:center;"><div style="font-size:9px;color:var(--txt3);">٢٥٠٠ مستفيد</div><button class="btn-sm" style="padding:5px 10px;font-size:10px;" onclick="showSuc('تم فتح تفاصيل المشروع')">عرض المشروع</button></div></div>
+    <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><div style="display:flex;gap:7px;align-items:center;"><div class="ico igo" style="width:28px;height:28px;border-radius:9px;"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 11V6M6 6C6 4 4 2.5 2.5 3M6 6C6 4 8 2.5 9.5 3" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg></div><div><div style="font-size:12px;font-weight:700;color:var(--txt);">مزرعة بهلاء الذكية</div><div style="font-size:9px;color:var(--txt3);">بهلاء · ٢٠٢٤–٢٠٢٥</div></div></div><span class="tag tgo">٩٠٪</span></div><div class="pb"><div class="pf" style="width:90%;background:var(--gold);"></div></div><div style="display:flex;justify-content:space-between;margin-top:7px;align-items:center;"><div style="font-size:9px;color:var(--txt3);">٨٠٠ مستفيد</div><button class="btn-sm" style="padding:5px 10px;font-size:10px;" onclick="showSuc('تم فتح تفاصيل المشروع')">عرض المشروع</button></div></div>
+  </div>
+  <div class="bnav"><div class="ni" onclick="goTo('home')"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M1 6L6.5 1l5.5 5V12H8.5V8.5H4.5V12H1z" stroke="rgba(27,46,34,0.4)" stroke-width="1.2"/></svg></div><div class="ni-lbl">الرئيسية</div></div><div class="ni" onclick="goTo('invest')"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 1l1.8 3.5H12L9 7.5l1.3 4L6.5 9.3 3.2 11.5 4.5 7.5 1.5 5h3.7z" stroke="rgba(27,46,34,0.4)" stroke-width="1.1"/></svg></div><div class="ni-lbl">استثمر</div></div><div class="ni" onclick="goTo('map')"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="5.5" r="3.5" stroke="rgba(27,46,34,0.4)" stroke-width="1.2"/></svg></div><div class="ni-lbl">الخريطة</div></div><div class="ni on"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x="1.5" y="1.5" width="10" height="10" rx="2" stroke="#1A6B3A" stroke-width="1.2"/><path d="M4 6.5l2.5 2.5 4-4" stroke="#1A6B3A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="ni-lbl">المشاريع</div><div class="ni-dot"></div></div><div class="ni" onclick="goTo('ai')"><div class="ni-ico" style="background:rgba(184,151,58,0.1);"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="5" r="3" stroke="#B8973A" stroke-width="1.2"/></svg></div><div class="ni-lbl" style="color:#B8973A;font-weight:700;">AI</div></div><div class="ni" onclick="openDrawer()"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 4h9M2 6.5h9M2 9h9" stroke="rgba(27,46,34,0.4)" stroke-width="1.2" stroke-linecap="round"/></svg></div><div class="ni-lbl">المزيد</div></div></div>
+</div>
+
+
+<!-- DIGITAL INVESTMENTS -->
+<div class="screen" id="sc-digital">
+  <div class="phdr">
+    <button class="bk" onclick="goBack()"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M8.5 2L4 6.5l4.5 4.5" stroke="#1A6B3A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div><div class="ptit">الاستثمارات الرقمية</div><div class="psub">الوقف الرقمي · مشاريع التقنية</div></div>
+    <div onclick="openDrawer()" style="margin-left:auto;display:flex;flex-direction:column;gap:3px;cursor:pointer;padding:3px;"><div style="width:14px;height:2px;background:var(--g1);border-radius:1px;"></div><div style="width:10px;height:2px;background:var(--g1);border-radius:1px;"></div><div style="width:7px;height:2px;background:var(--g1);border-radius:1px;"></div></div>
+  </div>
+  <div class="body">
+    <div style="background:linear-gradient(135deg,rgba(224,112,32,0.1),rgba(224,112,32,0.04));border:1px solid rgba(224,112,32,0.22);border-radius:13px;padding:12px;margin-bottom:12px;">
+      <div style="font-size:9px;font-weight:800;color:#E07020;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px;">مفهوم الوقف الرقمي</div>
+      <div style="font-size:11px;color:var(--txt2);line-height:1.7;">الأوقاف تمتلك الفكرة · المستثمر يطور ويشغّل · العائد يعود للوقف. التطبيق نفسه يصبح أصلاً وقفياً يُدرّ دخلاً مستداماً.</div>
+    </div>
+
+    <!-- ترياق -->
+    <div class="card" style="border-color:rgba(224,112,32,0.25);margin-bottom:9px;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+        <div style="width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#FF9A4A,#E07020);display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(224,112,32,0.32);flex-shrink:0;">
+          <svg width="16" height="16" viewBox="0 0 22 22" fill="none"><path d="M11 3C7 3 4 6 4 10c0 2.5 1.2 4.7 3 6.1V19h8v-2.9c1.8-1.4 3-3.6 3-6.1 0-4-3-7-7-7z" stroke="#fff" stroke-width="1.5" fill="rgba(255,255,255,0.15)"/><circle cx="11" cy="10" r="1.5" fill="#fff"/></svg>
+        </div>
+        <div style="flex:1;">
+          <div style="font-size:13px;font-weight:800;color:var(--txt);">ترياق الصحي</div>
+          <div style="font-size:9px;color:var(--txt3);">منصة صحية رقمية وقفية</div>
+        </div>
+        <span style="font-size:8px;background:rgba(26,107,58,0.12);color:var(--g1);border-radius:20px;padding:3px 8px;font-weight:800;">جاهز ✓</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px;">
+        <div style="background:rgba(224,112,32,0.06);border-radius:8px;padding:7px;"><div style="font-size:8px;color:var(--txt3);">العائد المتوقع</div><div style="font-size:11px;font-weight:800;color:#E07020;">مرتفع</div></div>
+        <div style="background:rgba(26,107,58,0.06);border-radius:8px;padding:7px;"><div style="font-size:8px;color:var(--txt3);">حالة المشروع</div><div style="font-size:11px;font-weight:800;color:var(--g1);">جاهز</div></div>
+        <div style="background:rgba(55,138,221,0.06);border-radius:8px;padding:7px;"><div style="font-size:8px;color:var(--txt3);">الفئة المستهدفة</div><div style="font-size:10px;font-weight:700;color:#185FA5;">مرضى · عيادات · صيدليات</div></div>
+        <div style="background:rgba(212,175,55,0.07);border-radius:8px;padding:7px;"><div style="font-size:8px;color:var(--txt3);">إمكانية الشراكة</div><div style="font-size:11px;font-weight:800;color:var(--gold);">متاحة</div></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px;">
+        <span style="font-size:8px;background:rgba(224,112,32,0.1);color:#E07020;border-radius:20px;padding:3px 8px;font-weight:700;">🏥 مراكز صحية</span>
+        <span style="font-size:8px;background:rgba(55,138,221,0.1);color:#185FA5;border-radius:20px;padding:3px 8px;font-weight:700;">💊 صيدليات</span>
+        <span style="font-size:8px;background:rgba(123,92,229,0.1);color:#7B5CE5;border-radius:20px;padding:3px 8px;font-weight:700;">👨‍⚕️ أطباء</span>
+        <span style="font-size:8px;background:rgba(226,75,74,0.1);color:#E24B4A;border-radius:20px;padding:3px 8px;font-weight:700;">🩸 تبرع دم</span>
+        <span style="font-size:8px;background:rgba(201,168,76,0.1);color:var(--gold);border-radius:20px;padding:3px 8px;font-weight:700;">🤖 AI صحي</span>
+      </div>
+      <button onclick="goTo('connect')" style="width:100%;background:linear-gradient(135deg,#E07020,#FF9A4A);color:#fff;border:none;border-radius:50px;padding:10px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit;">الاستثمار في ترياق</button>
+    </div>
+
+    <!-- التعليم -->
+    <div class="card" style="border-color:rgba(55,138,221,0.22);margin-bottom:9px;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+        <div style="width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#185FA5,#378ADD);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 6l6-4 6 4-6 4-6-4z" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/><path d="M14 6v5M4 8v4a4 4 0 008 0V8" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </div>
+        <div style="flex:1;">
+          <div style="font-size:13px;font-weight:800;color:var(--txt);">منصة التعليم الوقفي</div>
+          <div style="font-size:9px;color:var(--txt3);">تعليم إلكتروني · دعم الطلاب</div>
+        </div>
+        <span style="font-size:8px;background:rgba(55,138,221,0.12);color:#185FA5;border-radius:20px;padding:3px 8px;font-weight:800;">قيد التطوير</span>
+      </div>
+      <div style="font-size:10px;color:var(--txt2);line-height:1.7;margin-bottom:8px;">منصة رقمية وقفية تتيح للطلاب الوصول إلى المحتوى التعليمي، الكتب الإلكترونية، والمنح الدراسية الممولة من الأوقاف.</div>
+      <div style="display:flex;flex-wrap:wrap;gap:5px;">
+        <span style="font-size:8px;background:rgba(55,138,221,0.1);color:#185FA5;border-radius:20px;padding:3px 8px;font-weight:700;">📚 كتب إلكترونية</span>
+        <span style="font-size:8px;background:rgba(26,107,58,0.1);color:var(--g1);border-radius:20px;padding:3px 8px;font-weight:700;">🎓 منح دراسية</span>
+        <span style="font-size:8px;background:rgba(201,168,76,0.1);color:var(--gold);border-radius:20px;padding:3px 8px;font-weight:700;">🏫 دورات تدريبية</span>
+      </div>
+    </div>
+
+    <!-- السياحة -->
+    <div class="card" style="border-color:rgba(123,92,229,0.22);">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+        <div style="width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#5C3BAE,#7B5CE5);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2C5.2 2 3 4.2 3 7c0 3.8 5 9 5 9s5-5.2 5-9c0-2.8-2.2-5-5-5z" stroke="#fff" stroke-width="1.3"/><circle cx="8" cy="7" r="2" stroke="#fff" stroke-width="1.2"/></svg>
+        </div>
+        <div style="flex:1;">
+          <div style="font-size:13px;font-weight:800;color:var(--txt);">منصة السياحة الوقفية</div>
+          <div style="font-size:9px;color:var(--txt3);">التراث العُماني · السياحة الثقافية</div>
+        </div>
+        <span style="font-size:8px;background:rgba(123,92,229,0.12);color:#7B5CE5;border-radius:20px;padding:3px 8px;font-weight:800;">قيد الإنشاء 🚧</span>
+      </div>
+      <div style="font-size:10px;color:var(--txt2);line-height:1.7;margin-bottom:8px;">منصة رقمية تربط الأصول الوقفية التاريخية والتراثية بالسياحة، وتتيح حجز الجولات السياحية في المواقع الوقفية بمحافظة الداخلية.</div>
+      <div style="background:rgba(123,92,229,0.06);border-radius:9px;padding:8px;display:flex;align-items:center;gap:7px;">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="#7B5CE5" stroke-width="1.2"/><path d="M7 4.5v3l2 1.5" stroke="#7B5CE5" stroke-width="1.2" stroke-linecap="round"/></svg>
+        <div style="font-size:10px;color:#7B5CE5;font-weight:700;">متوقع الإطلاق: ٢٠٢٥</div>
+      </div>
+    </div>
+  </div>
+  <div class="bnav">
+    <div class="ni" onclick="goTo('home')"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M1 6L6.5 1l5.5 5V12H8.5V8.5H4.5V12H1z" stroke="rgba(27,46,34,0.4)" stroke-width="1.2"/></svg></div><div class="ni-lbl">الرئيسية</div></div>
+    <div class="ni" onclick="goTo('invest')"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 1l1.8 3.5H12L9 7.5l1.3 4L6.5 9.3 3.2 11.5 4.5 7.5 1.5 5h3.7z" stroke="rgba(27,46,34,0.4)" stroke-width="1.1"/></svg></div><div class="ni-lbl">استثمر</div></div>
+    <div class="ni on"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 2h4v4H2zM7 2h4v4H7zM2 7h4v4H2zM7 7h4v4H7z" stroke="#E07020" stroke-width="1.1" stroke-linejoin="round"/></svg></div><div class="ni-lbl" style="color:#E07020;">رقمي</div><div class="ni-dot" style="background:#E07020;"></div></div>
+    <div class="ni" onclick="goTo('ai')"><div class="ni-ico" style="background:rgba(184,151,58,0.1);"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="5" r="3" stroke="#B8973A" stroke-width="1.2"/></svg></div><div class="ni-lbl" style="color:#B8973A;font-weight:700;">AI</div></div>
+    <div class="ni" onclick="goTo('connect')"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M11 8.8c0 .3-.3.5-.5.5H3.5L2 11.5V3.7c0-.3.2-.5.5-.5h8c.3 0 .5.2.5.5V8.8z" stroke="rgba(27,46,34,0.4)" stroke-width="1.2"/></svg></div><div class="ni-lbl">تواصل</div></div>
+    <div class="ni" onclick="openDrawer()"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 4h9M2 6.5h9M2 9h9" stroke="rgba(27,46,34,0.4)" stroke-width="1.2" stroke-linecap="round"/></svg></div><div class="ni-lbl">المزيد</div></div>
+  </div>
+</div>
+
+<!-- REPORTS -->
+<div class="screen" id="sc-reports">
+  <div class="phdr"><button class="bk" onclick="goBack()"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M8.5 2L4 6.5l4.5 4.5" stroke="#1A6B3A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div><div class="ptit">التقارير والمؤشرات</div><div class="psub">الأداء المالي</div></div></div>
+  <div class="body">
+    <div style="display:flex;gap:5px;" id="pfilt"><span class="pill a" onclick="fp2(this)">أسبوع</span><span class="pill i" onclick="fp2(this)">شهر</span><span class="pill i" onclick="fp2(this)">٣ أشهر</span><span class="pill i" onclick="fp2(this)">سنة</span></div>
+    <div class="g2"><div class="sc"><div style="font-size:10px;color:var(--g1);font-weight:700;">↑ ١٢٪</div><div style="font-size:17px;font-weight:900;color:var(--txt);">٣٢٠K</div><div style="font-size:9px;color:var(--txt3);">العوائد ر.ع</div></div><div class="sc"><div style="font-size:10px;color:var(--g1);font-weight:700;">↑ ٥ جدد</div><div style="font-size:17px;font-weight:900;color:var(--txt);">٢٨</div><div style="font-size:9px;color:var(--txt3);">مستثمر</div></div></div>
+    <div class="card"><div style="font-size:11px;font-weight:700;color:var(--txt);margin-bottom:8px;">أداء الأصول الشهري</div><div style="display:flex;align-items:flex-end;gap:4px;height:62px;" id="rbar"></div><div style="display:flex;justify-content:space-around;margin-top:4px;" id="rbl"></div></div>
+    <div class="card"><div style="font-size:11px;font-weight:700;color:var(--txt);margin-bottom:9px;">توزيع المشاريع</div><div style="display:flex;gap:10px;align-items:center;"><svg width="68" height="68" viewBox="0 0 68 68" id="donut"></svg><div style="display:flex;flex-direction:column;gap:4px;" id="dleg"></div></div></div>
+  </div>
+  <div class="bnav"><div class="ni" onclick="goTo('home')"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M1 6L6.5 1l5.5 5V12H8.5V8.5H4.5V12H1z" stroke="rgba(27,46,34,0.4)" stroke-width="1.2"/></svg></div><div class="ni-lbl">الرئيسية</div></div><div class="ni" onclick="goTo('invest')"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 1l1.8 3.5H12L9 7.5l1.3 4L6.5 9.3 3.2 11.5 4.5 7.5 1.5 5h3.7z" stroke="rgba(27,46,34,0.4)" stroke-width="1.1"/></svg></div><div class="ni-lbl">استثمر</div></div><div class="ni" onclick="goTo('map')"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="5.5" r="3.5" stroke="rgba(27,46,34,0.4)" stroke-width="1.2"/></svg></div><div class="ni-lbl">الخريطة</div></div><div class="ni on" onclick="goTo('reports')"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><polyline points="2,11 4.5,7 7.5,9 11,3" stroke="#1A6B3A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="ni-lbl">التقارير</div><div class="ni-dot"></div></div><div class="ni" onclick="goTo('ai')"><div class="ni-ico" style="background:rgba(184,151,58,0.1);"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="5" r="3" stroke="#B8973A" stroke-width="1.2"/></svg></div><div class="ni-lbl" style="color:#B8973A;font-weight:700;">AI</div></div><div class="ni" onclick="openDrawer()"><div class="ni-ico"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 4h9M2 6.5h9M2 9h9" stroke="rgba(27,46,34,0.4)" stroke-width="1.2" stroke-linecap="round"/></svg></div><div class="ni-lbl">المزيد</div></div></div>
+</div>
+
+<!-- DRAWER -->
+<div class="dov" id="dov" onclick="closeDrawer()"></div>
+<div class="drw" id="drw" style="border-radius:0 42px 42px 0;">
+  <div style="background:linear-gradient(160deg,#0D2818,#1A6B3A);padding:50px 18px 16px;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+      <div><div style="font-family:'Amiri',serif;font-size:19px;font-weight:700;color:#D4AF37;">مِداد الوقف</div><div style="font-size:9px;color:rgba(255,255,255,0.45);">محافظة الداخلية · سلطنة عُمان</div></div>
+      <div style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#D4AF37;">ع</div>
+    </div>
+    <div style="display:flex;gap:6px;">
+      <button onclick="setLang('ar');closeDrawer()" style="font-size:9px;padding:4px 11px;border-radius:20px;background:rgba(212,175,55,0.18);color:#D4AF37;border:1px solid rgba(212,175,55,0.32);cursor:pointer;font-family:inherit;font-weight:700;">العربية ✓</button>
+      <button onclick="setLang('en');closeDrawer()" style="font-size:9px;padding:4px 11px;border-radius:20px;background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.45);border:1px solid rgba(255,255,255,0.12);cursor:pointer;font-family:Inter,sans-serif;font-weight:600;">English</button>
+    </div>
+  </div>
+  <div style="flex:1;overflow-y:auto;" id="drw-items"></div>
+  <div style="padding:12px 16px;border-top:1px solid rgba(26,107,58,0.08);">
+    <button onclick="confirmLogout()" style="width:100%;background:rgba(220,80,80,0.08);border:1.5px solid rgba(220,80,80,0.22);border-radius:50px;padding:10px;font-size:12px;font-weight:700;color:#C62828;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:7px;"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 4l3 3-3 3M12 7H5" stroke="#C62828" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 2H2a1 1 0 00-1 1v8a1 1 0 001 1h3" stroke="#C62828" stroke-width="1.3" stroke-linecap="round"/></svg>تسجيل الخروج</button>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="mw" id="mw"><div class="mb" id="mb"></div></div>
+
+</div></div></div>
+
+<script>
+var lang='ar',prev='home',aiTyping=false;
+var MI=[{id:'home',l:'الرئيسية'},{id:'ai',l:'المساعد الذكي ✨'},{id:'invest',l:'فرص الاستثمار'},{id:'digital',l:'الاستثمارات الرقمية 💻'},{id:'projects',l:'المشاريع الوقفية'},{id:'map',l:'خريطة الأصول'},{id:'reports',l:'التقارير والمؤشرات'},{id:'connect',l:'التواصل مع المستثمرين'},{id:'mosque',l:'صيانة المساجد'},{id:'donate',l:'صناديق التبرعات'},{id:'gift',l:'إهداء تبرع 🎁'},{id:'ev',l:'محطات الشحن الكهربائي'}];
+var gFund='إفطار صائم',gAmt='١٠';
+var gFundDescs={'إفطار صائم':'إطعام الصائمين في شهر رمضان المبارك','بناء مسجد':'المساهمة في بناء مسجد وقفي','كفالة الأيتام':'رعاية الأيتام وتأمين احتياجاتهم','حفر الآبار':'توفير المياه النظيفة للمحتاجين','طباعة المصاحف':'توزيع المصاحف على المحتاجين','دعم التعليم':'منح دراسية وتوفير الكتب والمستلزمات'};
+function gSelFund(el,name){document.querySelectorAll('#gift-fund-pills .pill').forEach(function(p){p.classList.remove('a');p.classList.add('i');});el.classList.remove('i');el.classList.add('a');gFund=name;document.getElementById('g-sel-fund').textContent=name;document.getElementById('g-sel-desc').textContent=gFundDescs[name]||'';document.getElementById('g-prev-fund').textContent=name;}
+function gSelAmt(el,amt){document.querySelectorAll('#g-amt-grid .amt-btn').forEach(function(b){b.classList.remove('sel');b.querySelector('div').style.color='';});el.classList.add('sel');el.querySelector('div').style.color='var(--g1)';var cw=document.getElementById('g-custom-wrap');if(amt==='other'){cw.style.display='block';gAmt='';}else{cw.style.display='none';gAmt=amt;document.getElementById('g-prev-amt').textContent=amt+' ر.ع';}}
+function gSetNotify(el,m){document.querySelectorAll('#g-notify-tog button').forEach(function(b){b.style.background='transparent';b.style.color='var(--txt3)';b.style.boxShadow='none';});el.style.background='var(--g1)';el.style.color='#fff';el.style.boxShadow='0 2px 7px rgba(26,107,58,0.28)';document.getElementById('g-notify-inp').style.display=m==='none'?'none':'block';}
+function gUpdatePreview(){var n=document.getElementById('g-name').value.trim();document.getElementById('g-prev-name').textContent=n?'إهداءً إلى: '+n:'إهداءً لك من أحد المحبين';var ca=document.getElementById('g-custom-amt');if(ca&&ca.value){document.getElementById('g-prev-amt').textContent=ca.value+' ر.ع';}}
+function gSubmit(){var nm=document.getElementById('g-name').value.trim()||'المُهدى إليه';var amt=gAmt||(document.getElementById('g-custom-amt').value)||'١٠';showM('<div style="text-align:center;padding:8px 0;"><div style="width:56px;height:56px;border-radius:50%;background:rgba(26,107,58,0.1);border:2px solid var(--g1);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 12l6 6L20 6" stroke="#1A6B3A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div style="font-size:17px;font-weight:800;color:var(--txt);margin-bottom:4px;">تم إرسال الإهداء!</div><div style="font-size:11px;color:var(--txt3);margin-bottom:14px;">جزاكم الله خيراً وتقبّل منكم</div><div style="background:linear-gradient(135deg,#0D2818,#1A6B3A);border-radius:12px;padding:14px;margin-bottom:12px;"><div style="font-family:Amiri,serif;font-size:13px;color:#D4AF37;margin-bottom:5px;">هدية وقفية مُرسَلة</div><div style="font-size:11px;color:rgba(255,255,255,0.8);">تبرعت بـ <strong style="color:#D4AF37;">'+amt+' ر.ع</strong> في صندوق <strong style="color:#D4AF37;">'+gFund+'</strong></div><div style="font-size:11px;color:rgba(255,255,255,0.7);margin-top:4px;">إهداءً إلى: <strong style="color:#D4AF37;">'+nm+'</strong></div><div style="font-size:9px;color:rgba(255,255,255,0.4);margin-top:8px;">مداد الوقف · أوقاف محافظة الداخلية</div></div><div style="font-size:11px;color:var(--txt3);background:rgba(26,107,58,0.06);border-radius:9px;padding:10px;margin-bottom:14px;font-style:italic;">"صدقة السر تطفئ غضب الرب"</div><button onclick="closeM();goTo(\'donate\')" style="width:100%;background:linear-gradient(135deg,#1A6B3A,#2E8B57);color:#fff;border:none;border-radius:50px;padding:12px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit;margin-bottom:8px;">تبرع مرة أخرى</button><button onclick="closeM()" style="width:100%;background:transparent;border:1.5px solid rgba(26,107,58,0.2);color:var(--txt3);border-radius:50px;padding:10px;font-size:12px;cursor:pointer;font-family:inherit;">إغلاق</button></div>');}
+function openDonateModal(name){showM('<div style="width:30px;height:4px;background:rgba(184,151,58,0.28);border-radius:2px;margin:0 auto 13px;"></div><div style="font-size:15px;font-weight:800;color:var(--txt);margin-bottom:11px;">'+name+'</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:12px;" id="ag">'+['١٠','٢٥','٥٠','١٠٠','٢٥٠','٥٠٠'].map(function(v){return'<div onclick="sa(this)" style="background:var(--g4);border:1.5px solid rgba(26,107,58,0.14);border-radius:9px;padding:9px;text-align:center;cursor:pointer;font-size:12px;font-weight:700;color:var(--g1);">'+v+' ر.ع</div>';}).join('')+'</div><div style="background:rgba(212,175,55,0.08);border:1px solid rgba(212,175,55,0.25);border-radius:10px;padding:10px 12px;margin-bottom:12px;cursor:pointer;display:flex;align-items:center;gap:8px;" onclick="closeM();gFund=\''+name+'\';document.getElementById(\'g-sel-fund\').textContent=\''+name+'\';document.getElementById(\'g-prev-fund\').textContent=\''+name+'\';document.querySelectorAll(\'#gift-fund-pills .pill\').forEach(function(p){p.classList.remove(\'a\');p.classList.add(\'i\');});Array.from(document.querySelectorAll(\'#gift-fund-pills .pill\')).forEach(function(p){if(p.textContent===\''+name+'\'){p.classList.remove(\'i\');p.classList.add(\'a\');}});goTo(\'gift\')"><div style="width:28px;height:28px;border-radius:8px;background:rgba(212,175,55,0.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1.5" y="5.5" width="11" height="7" rx="1.5" stroke="#B8973A" stroke-width="1.2"/><path d="M7 5.5V12.5M1.5 8h11" stroke="#B8973A" stroke-width="1.1" stroke-linecap="round"/><path d="M7 5.5C7 5.5 5.5 4.5 5.5 3.5a1.5 1.5 0 013 0c0 1-1.5 2-1.5 2z" stroke="#B8973A" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div style="font-size:11px;font-weight:700;color:var(--gold);">أهدِ هذا التبرع لشخص آخر</div><div style="font-size:9px;color:var(--txt3);">أرسل بطاقة إهداء مع التبرع</div></div><svg width="12" height="12" viewBox="0 0 12 12" fill="none" style="margin-right:auto;"><path d="M4.5 9L7.5 6 4.5 3" stroke="#B8973A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><button onclick="closeM();showSuc(\'تم التبرع بنجاح · جزاكم الله خيراً\')" style="width:100%;background:linear-gradient(135deg,#B8973A,#D4AF37);color:#0D2818;border:none;border-radius:50px;padding:11px;font-size:13px;font-weight:800;cursor:pointer;margin-bottom:7px;font-family:inherit;box-shadow:0 3px 10px rgba(184,151,58,0.3);">تبرّع الآن</button><button onclick="closeM()" style="width:100%;background:transparent;border:1.5px solid rgba(26,107,58,0.14);color:var(--txt3);border-radius:50px;padding:9px;font-size:12px;cursor:pointer;font-family:inherit;">إغلاق</button>');}
+function sa(el){document.querySelectorAll('#ag>div').forEach(function(d){d.style.background='var(--g4)';d.style.borderColor='rgba(26,107,58,0.14)';});el.style.background='rgba(26,107,58,0.14)';el.style.borderColor='var(--g1)';}
+var KB={
+  استثمار:'أفضل فرصة استثمارية حالياً في الداخلية:\n\n🏞️ أرض نزوى التجارية — عائد 8% · 15 سنة\n🏢 مبنى سمائل — عائد 7% · 10 سنوات\n🌿 مزرعة بهلاء — عائد 6% · 20 سنة\n\nهل تريد تفاصيل عن فرصة معينة؟',
+  عائد:'لحساب العائد: القيمة × نسبة العائد = الدخل السنوي\n\nمثال: 500,000 ريال × 8% = 40,000 ريال سنوياً\n\nمتوسط العوائد في أوقاف الداخلية: 6% - 9% سنوياً',
+  مسجد:'خطوات رفع بلاغ صيانة:\n\n1. اذهب لشاشة صيانة المساجد\n2. أدخل اسم المسجد ونوع العطل\n3. حدد درجة الأولوية\n4. أضف وصفاً وارفق صور\n5. اضغط إرسال البلاغ\n\nسيتم التواصل معك خلال 24 ساعة.',
+  وقف:'الوقف الخيري يُخصص لأعمال البر والمساجد والتعليم، أما الاستثماري فيهدف لتحقيق عوائد مالية تُنفق على المشاريع الخيرية.\n\nمداد الوقف يجمع النوعين لتحقيق الاستدامة.',
+  تبرع:'صناديق التبرعات المتاحة:\n\n🕌 بناء مسجد — 92%\n❤️ كفالة الأيتام — 78%\n🌙 إفطار صائم — 80%\n📚 دعم التعليم — 45%\n\nاختر الصندوق من شاشة التبرعات.',
+  شحن:'محطات الشحن في مواقف الأوقاف:\n\n✅ موقف نزوى — متاحة (22kW)\n❌ موقف سمائل — مشغولة\n🔜 موقف بهلاء — قريباً\n\nيمكنك حجز محطة مباشرة من شاشة الشحن.',
+  خريطة:'الخريطة تعرض 147 أصلاً وقفياً:\n\n• 62 أرض وقفية\n• 48 مبنى تجاري\n• 23 مزرعة\n• 14 مسجد\n\nاضغط على أي دبوس لرؤية التفاصيل.',
+  مشروع:'المشاريع الحالية:\n\n🟢 مجمع نزوى التجاري — 65%\n🟡 مزرعة بهلاء الذكية — 90%\n🔵 محلات سمائل — 80%\n🟣 برج الوقف — مرحلة التخطيط',
+  default:'يمكنني مساعدتك في:\n\n💼 فرص الاستثمار الوقفي\n📊 حساب العوائد المالية\n🕌 بلاغات صيانة المساجد\n💝 صناديق التبرعات\n⚡ محطات الشحن الكهربائي\n🗺️ خريطة الأصول\n\nاسألني عن أي منها!'
+};
+function getAIReply(msg){
+  var m=msg;
+  if(m.includes('استثمار')||m.includes('فرصة')||m.includes('أرض')||m.includes('مبنى'))return KB.استثمار;
+  if(m.includes('عائد')||m.includes('حساب')||m.includes('ربح'))return KB.عائد;
+  if(m.includes('مسجد')||m.includes('صيانة')||m.includes('بلاغ'))return KB.مسجد;
+  if(m.includes('وقف')||m.includes('خيري')||m.includes('فرق'))return KB.وقف;
+  if(m.includes('تبرع')||m.includes('صندوق'))return KB.تبرع;
+  if(m.includes('شحن')||m.includes('كهربائي'))return KB.شحن;
+  if(m.includes('خريطة')||m.includes('موقع'))return KB.خريطة;
+  if(m.includes('مشروع')||m.includes('إنجاز'))return KB.مشروع;
+  return KB.default;
+}
+function aiAddMsg(txt,isUser){
+  var msgs=document.getElementById('ai-msgs');
+  var qg=document.getElementById('ai-quick');if(qg&&isUser)qg.style.display='none';
+  var d=document.createElement('div');
+  if(isUser){d.style.cssText='display:flex;justify-content:flex-end;';d.innerHTML='<div class="ai-bubble-out">'+txt+'</div>';}
+  else{var f=txt.replace(/\n/g,'<br>');d.style.cssText='display:flex;gap:8px;align-items:flex-end;';d.innerHTML='<div style="width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#D4AF37,#B8973A);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1.5L7.5 5H12L9 7.5l1.5 4.5L6 9.5 3 12l1.5-4.5L1 5h4.5z" stroke="#fff" stroke-width="1.1"/></svg></div><div class="ai-bubble-in">'+f+'</div>';}
+  msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
+}
+function aiShowTyping(){var msgs=document.getElementById('ai-msgs');var t=document.createElement('div');t.id='ait';t.style.cssText='display:flex;gap:8px;align-items:flex-end;';t.innerHTML='<div style="width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#D4AF37,#B8973A);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1.5L7.5 5H12L9 7.5l1.5 4.5L6 9.5 3 12l1.5-4.5L1 5h4.5z" stroke="#fff" stroke-width="1.1"/></svg></div><div class="ai-bubble-in"><div style="display:flex;gap:4px;align-items:center;padding:3px 0;"><div class="tdot"></div><div class="tdot"></div><div class="tdot"></div></div></div>';msgs.appendChild(t);msgs.scrollTop=msgs.scrollHeight;}
+function aiHideTyping(){var t=document.getElementById('ait');if(t)t.remove();}
+function aiSend(){if(aiTyping)return;var inp=document.getElementById('ai-inp');var txt=inp.value.trim();if(!txt)return;aiAddMsg(txt,true);inp.value='';aiTyping=true;aiShowTyping();setTimeout(function(){aiHideTyping();aiAddMsg(getAIReply(txt),false);aiTyping=false;},700+Math.random()*600);}
+function aiQuick(q){if(aiTyping)return;document.getElementById('ai-inp').value=q;aiSend();}
+function goTo(id){
+  var c=document.querySelector('.screen.on');if(c)prev=c.id.replace('sc-','');
+  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('on');});
+  var el=document.getElementById('sc-'+id);if(el)el.classList.add('on');
+  var sb=document.getElementById('sb');
+  if(id==='login'){sb.className='sbar dk';}else{sb.className='sbar lt';sb.querySelector('span').style.color='';}
+  if(id==='reports')buildRep();if(id==='map')buildMap();if(id==='ev')buildEV();
+  closeDrawer();
+}
+function goBack(){goTo(prev||'home');}
+function openDrawer(){buildDrw();document.getElementById('dov').style.display='block';document.getElementById('drw').classList.add('open');}
+function closeDrawer(){document.getElementById('dov').style.display='none';document.getElementById('drw').classList.remove('open');}
+function buildDrw(){var c=document.getElementById('drw-items');c.innerHTML='';MI.forEach(function(item){var d=document.createElement('div');d.style.cssText='padding:12px 18px;font-size:13px;font-weight:600;color:var(--txt);cursor:pointer;border-bottom:1px solid rgba(26,107,58,0.06);display:flex;align-items:center;gap:8px;transition:background .12s;font-family:inherit;';d.innerHTML='<div style="width:5px;height:5px;border-radius:50%;background:var(--g1);opacity:0.45;flex-shrink:0;"></div>'+(item.id==='ai'?'<span style="color:#B8973A;font-weight:800;">'+item.l+'</span>':item.l);d.onmouseenter=function(){this.style.background='rgba(26,107,58,0.04)';};d.onmouseleave=function(){this.style.background='transparent';};d.onclick=function(){goTo(item.id);};c.appendChild(d);});}
+function setLang(l){lang=l;var app=document.getElementById('app');app.style.direction=l==='ar'?'rtl':'ltr';app.style.fontFamily=l==='ar'?"'Tajawal',sans-serif":"'Inter',sans-serif";buildDrw();}
+function fp(el,cat){document.querySelectorAll('#ipills .pill').forEach(function(p){p.classList.remove('a');p.classList.add('i');});el.classList.remove('i');el.classList.add('a');document.querySelectorAll('.ii').forEach(function(i){i.style.display=(cat==='all'||i.dataset.c===cat)?'block':'none';});}
+function fp2(el){document.querySelectorAll('#pfilt .pill').forEach(function(p){p.classList.remove('a');p.classList.add('i');});el.classList.remove('i');el.classList.add('a');}
+function showM(h){document.getElementById('mb').innerHTML=h;document.getElementById('mw').style.display='flex';}
+function closeM(){document.getElementById('mw').style.display='none';}
+function showSuc(m){showM('<div style="text-align:center;padding:8px 0;"><div style="width:52px;height:52px;border-radius:50%;background:rgba(26,107,58,0.1);border:2px solid var(--g1);display:flex;align-items:center;justify-content:center;margin:0 auto 11px;"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M4 11l5 5L18 6" stroke="#1A6B3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div style="font-size:15px;font-weight:800;color:var(--txt);margin-bottom:4px;">'+m+'</div><button onclick="closeM()" style="background:linear-gradient(135deg,#1A6B3A,#2E8B57);color:#fff;border:none;border-radius:50px;padding:9px 26px;font-size:12px;font-weight:800;cursor:pointer;margin-top:8px;font-family:inherit;">إغلاق</button></div>');}
+function showDM(nm){showM('<div style="width:30px;height:4px;background:rgba(184,151,58,0.28);border-radius:2px;margin:0 auto 13px;"></div><div style="font-size:15px;font-weight:800;color:var(--txt);margin-bottom:11px;">'+nm+'</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:12px;" id="ag">'+['١٠','٢٥','٥٠','١٠٠','٢٥٠','٥٠٠'].map(function(v){return'<div onclick="sa(this)" style="background:var(--g4);border:1.5px solid rgba(26,107,58,0.14);border-radius:9px;padding:9px;text-align:center;cursor:pointer;font-size:12px;font-weight:700;color:var(--g1);">'+v+' ر.ع</div>';}).join('')+'</div><button onclick="closeM();showSuc(\'تم التبرع بنجاح · جزاكم الله خيراً\')" style="width:100%;background:linear-gradient(135deg,#B8973A,#D4AF37);color:#0D2818;border:none;border-radius:50px;padding:11px;font-size:13px;font-weight:800;cursor:pointer;margin-bottom:7px;font-family:inherit;">تبرّع الآن</button><button onclick="closeM()" style="width:100%;background:transparent;border:1.5px solid rgba(26,107,58,0.14);color:var(--txt3);border-radius:50px;padding:9px;font-size:12px;cursor:pointer;font-family:inherit;">إغلاق</button>');}
+function sa(el){document.querySelectorAll('#ag>div').forEach(function(d){d.style.background='var(--g4)';d.style.borderColor='rgba(26,107,58,0.14)';});el.style.background='rgba(26,107,58,0.14)';el.style.borderColor='var(--g1)';}
+function confirmLogout(){showM('<div style="text-align:center;padding:8px 0;"><div style="width:52px;height:52px;border-radius:50%;background:rgba(220,80,80,0.08);border:2px solid rgba(220,80,80,0.28);display:flex;align-items:center;justify-content:center;margin:0 auto 11px;"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M13 6l5 5-5 5M18 11H8" stroke="#C62828" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 3H4a1 1 0 00-1 1v14a1 1 0 001 1h4" stroke="#C62828" stroke-width="1.6" stroke-linecap="round"/></svg></div><div style="font-size:15px;font-weight:800;color:var(--txt);margin-bottom:5px;">هل تريد تسجيل الخروج؟</div><div style="display:flex;gap:8px;margin-top:12px;"><button onclick="closeM()" style="flex:1;background:var(--bg2);color:var(--txt3);border:none;border-radius:50px;padding:10px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;">إلغاء</button><button onclick="doLogout()" style="flex:1;background:linear-gradient(135deg,#C62828,#E53935);color:#fff;border:none;border-radius:50px;padding:10px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;">تأكيد</button></div></div>');}
+function doLogout(){closeM();closeDrawer();document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('on');});document.getElementById('sc-login').classList.add('on');document.getElementById('sb').className='sbar dk';document.getElementById('sb').querySelector('span').style.color='#fff';}
+function buildPins(cid,pins,tipId){var cont=document.getElementById(cid);if(!cont||cont.children.length>0)return;pins.forEach(function(p){var pin=document.createElement('div');pin.style.cssText='position:absolute;display:flex;flex-direction:column;align-items:center;cursor:pointer;z-index:3;';pin.style.top=p.t+'%';if(p.r!==undefined)pin.style.right=p.r+'%';else pin.style.left=p.l+'%';pin.innerHTML='<div style="width:18px;height:18px;border-radius:50%;background:'+p.c+'22;border:2px solid '+p.c+';display:flex;align-items:center;justify-content:center;box-shadow:0 2px 7px '+p.c+'44;"><div style="width:6px;height:6px;border-radius:50%;background:'+p.c+';"></div></div><div style="width:1px;height:6px;background:'+p.c+';"></div><div style="font-size:7px;font-weight:700;padding:2px 5px;border-radius:7px;background:'+p.c+'EE;color:#fff;white-space:nowrap;">'+p.lb+'</div>';pin.onclick=function(){var tt=document.getElementById(tipId);if(!tt)return;tt.innerHTML='<div style="font-weight:700;margin-bottom:2px;font-size:11px;">'+p.lb+'</div><div style="font-size:9px;color:var(--txt3);">'+p.tp+'</div><button onclick="showSuc(\'جاري فتح الاتجاهات...\')" style="margin-top:6px;background:var(--g1);color:#fff;border:none;border-radius:18px;padding:4px 10px;font-size:9px;font-family:Tajawal,sans-serif;cursor:pointer;width:100%;font-weight:700;">الاتجاه</button>';tt.style.display='block';tt.style.top=(parseFloat(pin.style.top)||20)+'%';tt.style.right=p.r!==undefined?(parseFloat(p.r)+5)+'%':'auto';tt.style.left=p.l!==undefined?(parseFloat(p.l)+5)+'%':'auto';setTimeout(function(){tt.style.display='none';},3200);};cont.appendChild(pin);});}
+function buildMap(){buildPins('map-c',[{t:18,r:50,c:'#1A6B3A',lb:'نزوى',tp:'ديني · تجاري'},{t:12,l:42,c:'#B8973A',lb:'سمائل',tp:'تجاري'},{t:58,l:22,c:'#378ADD',lb:'بهلاء',tp:'تعليمي'},{t:72,r:38,c:'#1A6B3A',lb:'عبري',tp:'خيري'},{t:42,l:65,c:'#E24B4A',lb:'الحمراء',tp:'ديني'}],'map-tip');if(!document.getElementById('map-tip')){var tt=document.createElement('div');tt.id='map-tip';tt.style.cssText='display:none;position:absolute;background:#fff;border:1.5px solid var(--g1);border-radius:10px;padding:9px 11px;font-size:10px;color:var(--txt);z-index:5;box-shadow:0 4px 14px rgba(26,107,58,0.18);min-width:130px;pointer-events:auto;font-family:Tajawal,sans-serif;';document.getElementById('map-c').appendChild(tt);}}
+function buildEV(){buildPins('ev-c',[{t:22,r:48,c:'#1A6B3A',lb:'نزوى',tp:'متاحة'},{t:12,l:40,c:'#E24B4A',lb:'سمائل',tp:'مشغولة'},{t:62,l:20,c:'#1A6B3A',lb:'بهلاء',tp:'متاحة'},{t:78,r:35,c:'#B8973A',lb:'عبري',tp:'قريباً'}],'ev-tip');if(!document.getElementById('ev-tip')){var tt=document.createElement('div');tt.id='ev-tip';tt.style.cssText='display:none;position:absolute;background:#fff;border:1.5px solid var(--g1);border-radius:10px;padding:8px 10px;font-size:10px;color:var(--txt);z-index:5;min-width:110px;pointer-events:auto;font-family:Tajawal,sans-serif;';document.getElementById('ev-c').appendChild(tt);}}
+function buildRep(){var rb=document.getElementById('rbar'),rl=document.getElementById('rbl');if(!rb||rb.children.length>0)return;var d=[38,55,48,82,65,72];var m=['يناير','فبراير','مارس','أبريل','مايو','يونيو'];d.forEach(function(v,i){var col=document.createElement('div');col.style.cssText='flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;';var b=document.createElement('div');b.style.cssText='width:100%;border-radius:4px 4px 0 0;background:'+(v===82?'var(--g1)':'rgba(26,107,58,0.35)')+';height:0;transition:height .8s ease;';b.dataset.h=v+'%';col.appendChild(b);rb.appendChild(col);var l=document.createElement('div');l.style.cssText='flex:1;font-size:7px;color:var(--txt4);text-align:center;margin-top:3px;';l.textContent=m[i];rl.appendChild(l);});setTimeout(function(){rb.querySelectorAll('div div').forEach(function(b){b.style.height=b.dataset.h;});},100);var svg=document.getElementById('donut'),leg=document.getElementById('dleg');if(!svg||svg.children.length>0)return;var segs=[{p:42,c:'#1A6B3A',l:'أراضي'},{p:33,c:'#B8973A',l:'مباني'},{p:16,c:'#378ADD',l:'مزارع'},{p:9,c:'#E24B4A',l:'مساجد'}];var r=27,cx=34,cy=34,off=0,ci=2*Math.PI*r;var bg=document.createElementNS('http://www.w3.org/2000/svg','circle');bg.setAttribute('cx',cx);bg.setAttribute('cy',cy);bg.setAttribute('r',r);bg.setAttribute('fill','none');bg.setAttribute('stroke','rgba(26,107,58,0.08)');bg.setAttribute('stroke-width','9');svg.appendChild(bg);segs.forEach(function(seg){var c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',cx);c.setAttribute('cy',cy);c.setAttribute('r',r);c.setAttribute('fill','none');c.setAttribute('stroke',seg.c);c.setAttribute('stroke-width','9');var da=(seg.p/100)*ci,ga=ci-da;c.setAttribute('stroke-dasharray',da+' '+ga);c.setAttribute('stroke-dashoffset',ci*(1-off/100)*(-1)+ci);c.setAttribute('transform','rotate(-90 '+cx+' '+cy+')');svg.appendChild(c);off+=seg.p;var dv=document.createElement('div');dv.style.cssText='display:flex;align-items:center;gap:5px;font-size:9px;color:var(--txt3);';dv.innerHTML='<div style="width:7px;height:7px;border-radius:50%;background:'+seg.c+';flex-shrink:0;"></div>'+seg.l+' '+seg.p+'٪';leg.appendChild(dv);});}
+setInterval(function(){var n=new Date();var h=n.getHours(),m=n.getMinutes();document.getElementById('clk').textContent=(h<10?'0':'')+h+':'+(m<10?'0':'')+m;},15000);
+buildDrw();
+</script>
+</body>
+</html>
